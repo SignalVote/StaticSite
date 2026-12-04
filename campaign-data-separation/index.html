@@ -70,6 +70,10 @@
   --a3q-font-mono:'IBM Plex Mono',ui-monospace,'Courier New',monospace;
   --gutter:clamp(20px,5vw,72px);
   --measure:34rem;
+  /* The letter runs wider than the site's 34rem measure. At 19px that is
+     about 70 characters a line, which still reads as a letter and leaves
+     less dead margin on a wide screen. */
+  --letter:42rem;
 }
 *,*::before,*::after { box-sizing:border-box; }
 html { -webkit-text-size-adjust:100%; }
@@ -93,7 +97,11 @@ a.home { display:inline-flex; align-items:center; min-height:44px; }
 
 /* ---- the letter ---- */
 main { padding:clamp(64px,9vw,120px) 0 clamp(72px,10vw,120px); }
-.letter { max-width:var(--measure); }
+.letter { max-width:var(--letter); }
+
+/* The orange bar the letter opens on. It draws left to right on arrival. */
+.topbar { height:4px; width:100%; background:var(--a3q-orange);
+  transform-origin:left; margin:0 0 34px; }
 .letter .salutation { font-size:15px; line-height:1.5; color:var(--a3q-text-secondary);
   margin:0 0 22px; }
 .letter h1 { font-size:clamp(32px,5vw,46px); font-weight:800; line-height:1.06;
@@ -130,12 +138,28 @@ a:focus-visible, button:focus-visible { outline:3px solid var(--a3q-orange); out
 .skip:focus { left:var(--gutter); top:12px; z-index:50;
   display:inline-flex; align-items:center; min-height:44px; padding:0 20px; }
 
-/* ---- one rise on load, the homepage's curve. Nothing moves while reading. ---- */
+/* ============================================================
+   Motion. The same idea and the same curve as the homepage:
+   parts arriving and locking into place, each one once, never
+   again. Everything is gated behind prefers-reduced-motion and
+   behind .js on <html>, so a JS failure or a reduced-motion
+   setting leaves the letter static and fully readable.
+   ============================================================ */
 @media (prefers-reduced-motion: no-preference) {
-  .js .letter[data-anim] { opacity:0; transform:translateY(12px);
-    transition: opacity .72s cubic-bezier(.19,.72,.24,1),
-                transform .72s cubic-bezier(.19,.72,.24,1); }
-  .js .letter[data-anim].in { opacity:1; transform:none; }
+  .js [data-anim] {
+    opacity:0;
+    transition:
+      opacity .72s cubic-bezier(.19,.72,.24,1) var(--d,0s),
+      transform .72s cubic-bezier(.19,.72,.24,1) var(--d,0s),
+      clip-path .86s cubic-bezier(.19,.72,.24,1) var(--d,0s);
+  }
+  .js [data-anim="u"]    { transform:translate3d(0,26px,0); }
+  .js [data-anim="mask"] { clip-path:inset(0 0 100% 0); transform:translate3d(0,14px,0); }
+  .js [data-anim="wipe"] { clip-path:inset(0 100% 0 0); opacity:1; }
+  .js [data-anim="barX"] { transform:scaleX(0); opacity:1; }
+
+  .js [data-anim].in        { opacity:1; transform:none; clip-path:inset(0 0 0 0); }
+  .js [data-anim="barX"].in { transform:scaleX(1); }
 }
 </style>
 </head>
@@ -153,25 +177,27 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 
 <main id="main">
   <div class="wrap">
-    <div class="letter" data-anim>
+    <div class="letter">
 
-      <p class="salutation">To the campaign community,</p>
+      <div class="topbar" data-anim="barX"></div>
 
-      <h1>When a campaign learns something, who should benefit?</h1>
+      <p class="salutation" data-anim="u" style="--d:.10s">To the campaign community,</p>
 
-      <p>There are a couple ways to think about that. If you&rsquo;re organizing a coalition, you might want every campaign that joins you to benefit from what the others have learned. One team knocks a door, the next team picks up where they left off, and the whole coalition knows a little more than it did yesterday. When you&rsquo;re working toward a common goal, that makes sense.</p>
+      <h1 data-anim="mask" style="--d:.18s">When a campaign learns something, who should benefit?</h1>
 
-      <p>But a race isn&rsquo;t a coalition. In a primary, you&rsquo;re running against other candidates for the same seat, in the same party, maybe using the same software. When one of your volunteers spends twenty minutes on a porch learning what matters to that voter, should other campaigns benefit? We think if you did the work, you keep the information.</p>
+      <p data-anim="u" style="--d:.30s">There are a couple ways to think about that. If you&rsquo;re organizing a coalition, you might want every campaign that joins you to benefit from what the others have learned. One team knocks a door, the next team picks up where they left off, and the whole coalition knows a little more than it did yesterday. When you&rsquo;re working toward a common goal, that makes sense.</p>
 
-      <p>That&rsquo;s why we built our software for the individual campaign. When the same house turns up on both campaigns&rsquo; walk lists, your survey results stay with your campaign. Your donor intel stays yours.</p>
+      <p data-anim="u" style="--d:.00s">But a race isn&rsquo;t a coalition. In a primary, you&rsquo;re running against other candidates for the same seat, in the same party, maybe using the same software. When one of your volunteers spends twenty minutes on a porch learning what matters to that voter, should other campaigns benefit? We think if you did the work, you keep the information.</p>
 
-      <p>That&rsquo;s how all three A3Q platforms, VoteCivic, SignalVote and VeritasAssembly, are structured. Each campaign is its own closed system. You choose who can see your records, and you can export them and take them whenever you want. You did the work.</p>
+      <p data-anim="u" style="--d:.00s">That&rsquo;s why we built our software for the individual campaign. When the same house turns up on both campaigns&rsquo; walk lists, your survey results stay with your campaign. Your donor intel stays yours.</p>
 
-      <div class="sig"><svg class="sigmark" role="img" aria-label="A3Q" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2597.76 847.8"><g fill="#FFFFFF" transform="translate(-11,757.8) scale(1,-1)"><path d="M11 0 263 745H469L721 0H552L502 152H229L179 0ZM272 287H459L345 639H387Z" transform="translate(0,0) scale(1.0)"/><path d="M292 -12Q230 -12 174.0 11.5Q118 35 79.0 78.0Q40 121 27 179L164 225Q181 177 214.0 152.5Q247 128 292 128Q329 128 355.5 142.0Q382 156 397.0 181.5Q412 207 412 241Q412 275 397.5 299.5Q383 324 356.5 337.5Q330 351 292 351Q270 351 248.0 346.0Q226 341 208 332L172 407L363 615H72V745H537V625L341 402L346 465Q413 465 462.5 437.5Q512 410 539.5 361.0Q567 312 567 247Q567 173 531.0 114.0Q495 55 433.0 21.5Q371 -12 292 -12Z" transform="translate(710,0) scale(1.0)"/><path d="M439 -12Q355 -12 283.0 17.0Q211 46 157.5 98.5Q104 151 74.0 221.0Q44 291 44 373Q44 455 73.5 525.0Q103 595 156.5 647.0Q210 699 282.0 728.0Q354 757 439 757Q524 757 596.0 728.0Q668 699 721.5 647.0Q775 595 804.5 525.0Q834 455 834 373Q834 291 804.0 221.0Q774 151 720.5 98.5Q667 46 595.0 17.0Q523 -12 439 -12ZM439 128Q490 128 533.5 146.0Q577 164 610.0 196.5Q643 229 661.0 274.0Q679 319 679 373Q679 427 661.0 471.5Q643 516 610.0 549.0Q577 582 533.5 599.5Q490 617 439 617Q388 617 344.5 599.5Q301 582 268.0 549.0Q235 516 217.0 471.5Q199 427 199 373Q199 319 217.0 274.0Q235 229 268.0 196.5Q301 164 344.5 146.0Q388 128 439 128ZM597 -90 375 298H535L760 -90Z" transform="translate(1300,0) scale(1.0)"/><path d="M189 298V641H82V745H415V641H310V298ZM443 298V745H562L730 536H675L835 745H954V298H834V619L885 609L708 397H690L522 609L564 619V298Z" transform="translate(2189,430) scale(0.44)"/></g></svg></div>
+      <p data-anim="u" style="--d:.00s">That&rsquo;s how all three A3Q platforms, VoteCivic, SignalVote and VeritasAssembly, are structured. Each campaign is its own closed system. You choose who can see your records, and you can export them and take them whenever you want. You did the work.</p>
 
-      <p class="closing">Each campaign is its own and controls who benefits from it.</p>
+      <div class="sig" data-anim="wipe"><svg class="sigmark" role="img" aria-label="A3Q" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2597.76 847.8"><g fill="#FFFFFF" transform="translate(-11,757.8) scale(1,-1)"><path d="M11 0 263 745H469L721 0H552L502 152H229L179 0ZM272 287H459L345 639H387Z" transform="translate(0,0) scale(1.0)"/><path d="M292 -12Q230 -12 174.0 11.5Q118 35 79.0 78.0Q40 121 27 179L164 225Q181 177 214.0 152.5Q247 128 292 128Q329 128 355.5 142.0Q382 156 397.0 181.5Q412 207 412 241Q412 275 397.5 299.5Q383 324 356.5 337.5Q330 351 292 351Q270 351 248.0 346.0Q226 341 208 332L172 407L363 615H72V745H537V625L341 402L346 465Q413 465 462.5 437.5Q512 410 539.5 361.0Q567 312 567 247Q567 173 531.0 114.0Q495 55 433.0 21.5Q371 -12 292 -12Z" transform="translate(710,0) scale(1.0)"/><path d="M439 -12Q355 -12 283.0 17.0Q211 46 157.5 98.5Q104 151 74.0 221.0Q44 291 44 373Q44 455 73.5 525.0Q103 595 156.5 647.0Q210 699 282.0 728.0Q354 757 439 757Q524 757 596.0 728.0Q668 699 721.5 647.0Q775 595 804.5 525.0Q834 455 834 373Q834 291 804.0 221.0Q774 151 720.5 98.5Q667 46 595.0 17.0Q523 -12 439 -12ZM439 128Q490 128 533.5 146.0Q577 164 610.0 196.5Q643 229 661.0 274.0Q679 319 679 373Q679 427 661.0 471.5Q643 516 610.0 549.0Q577 582 533.5 599.5Q490 617 439 617Q388 617 344.5 599.5Q301 582 268.0 549.0Q235 516 217.0 471.5Q199 427 199 373Q199 319 217.0 274.0Q235 229 268.0 196.5Q301 164 344.5 146.0Q388 128 439 128ZM597 -90 375 298H535L760 -90Z" transform="translate(1300,0) scale(1.0)"/><path d="M189 298V641H82V745H415V641H310V298ZM443 298V745H562L730 536H675L835 745H954V298H834V619L885 609L708 397H690L522 609L564 619V298Z" transform="translate(2189,430) scale(0.44)"/></g></svg></div>
 
-      <p class="scope">This page covers the records a campaign keeps in its VoteCivic, SignalVote or VeritasAssembly account. It doesn&rsquo;t cover visits to our websites, messages to our team, or card and bank processing, which each company&rsquo;s privacy notice and terms describe.</p>
+      <p class="closing" data-anim="u" style="--d:.16s">Each campaign is its own and controls who benefits from it.</p>
+
+      <p class="scope" data-anim="u">This page covers the records a campaign keeps in its VoteCivic, SignalVote or VeritasAssembly account. It doesn&rsquo;t cover visits to our websites, messages to our team, or card and bank processing, which each company&rsquo;s privacy notice and terms describe.</p>
 
     </div>
   </div>
@@ -198,11 +224,42 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 </footer>
 
 <script>
-/* One rise, once, after the fonts settle. Nothing animates while reading. */
+/* Each part enters once as it reaches the view, then is left alone. Same
+   observer and the same thresholds as the homepage. Without JS, or with
+   reduced motion asked for, nothing here runs and the CSS above never
+   hides anything. */
 (function () {
-  var el = document.querySelector('.letter[data-anim]');
-  if (!el) return;
-  requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('in'); }); });
+  var els = document.querySelectorAll('[data-anim]');
+  if (!els.length) return;
+  if (!('IntersectionObserver' in window)) {
+    for (var i = 0; i < els.length; i++) els[i].classList.add('in');
+    return;
+  }
+  /* No threshold. A clipped element (the signature mid-wipe) reports an
+     intersection ratio of 0 in Chromium, so any threshold above 0 would
+     leave it clipped for good; isIntersecting at ratio 0 is what the
+     homepage relies on as well. */
+  var io = new IntersectionObserver(function (entries) {
+    for (var j = 0; j < entries.length; j++) {
+      if (entries[j].isIntersecting) {
+        entries[j].target.classList.add('in');
+        io.unobserve(entries[j].target);
+      }
+    }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  for (var k = 0; k < els.length; k++) io.observe(els[k]);
+
+  /* Anything already on screen at load enters now rather than waiting for a
+     scroll, so a reader who never scrolls still sees a finished page. */
+  requestAnimationFrame(function () {
+    for (var m = 0; m < els.length; m++) {
+      var r = els[m].getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) {
+        els[m].classList.add('in');
+        io.unobserve(els[m]);
+      }
+    }
+  });
 })();
 </script>
 </body>
