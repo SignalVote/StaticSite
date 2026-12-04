@@ -71,9 +71,10 @@
   --gutter:clamp(20px,5vw,72px);
   --measure:34rem;
   /* The letter runs wider than the site's 34rem measure. At 19px that is
-     about 70 characters a line, which still reads as a letter and leaves
-     less dead margin on a wide screen. */
-  --letter:42rem;
+     about 75 characters a line, which still reads as a letter and leaves
+     less dead margin on a wide screen. The width is also what keeps the
+     closing line on one line at its 25px cap, which needs 691px. */
+  --letter:45rem;
 }
 *,*::before,*::after { box-sizing:border-box; }
 html { -webkit-text-size-adjust:100%; }
@@ -113,7 +114,11 @@ main { padding:clamp(64px,9vw,120px) 0 clamp(72px,10vw,120px); }
 .sig { margin:52px 0 0; }
 .sigmark { width:124px; height:auto; display:block; }
 .letter .closing { font-size:clamp(21px,2.4vw,25px); line-height:1.4; font-weight:700;
-  letter-spacing:-0.4px; color:var(--a3q-orange); margin:40px 0 0; }
+  letter-spacing:-0.4px; color:var(--a3q-orange); margin:40px 0 0;
+  /* If a narrow window ever does wrap it, split the line evenly rather
+     than dropping one word. The last two words are tied together as
+     well, so no single word can be left on a line by itself. */
+  text-wrap:balance; }
 .letter .scope { font-size:14px; line-height:1.6; color:var(--a3q-text-secondary);
   margin:72px 0 0; padding-top:26px; border-top:1px solid var(--a3q-rule); }
 
@@ -195,7 +200,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 
       <div class="sig" data-anim="wipe"><svg class="sigmark" role="img" aria-label="A3Q" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2597.76 847.8"><g fill="#FFFFFF" transform="translate(-11,757.8) scale(1,-1)"><path d="M11 0 263 745H469L721 0H552L502 152H229L179 0ZM272 287H459L345 639H387Z" transform="translate(0,0) scale(1.0)"/><path d="M292 -12Q230 -12 174.0 11.5Q118 35 79.0 78.0Q40 121 27 179L164 225Q181 177 214.0 152.5Q247 128 292 128Q329 128 355.5 142.0Q382 156 397.0 181.5Q412 207 412 241Q412 275 397.5 299.5Q383 324 356.5 337.5Q330 351 292 351Q270 351 248.0 346.0Q226 341 208 332L172 407L363 615H72V745H537V625L341 402L346 465Q413 465 462.5 437.5Q512 410 539.5 361.0Q567 312 567 247Q567 173 531.0 114.0Q495 55 433.0 21.5Q371 -12 292 -12Z" transform="translate(710,0) scale(1.0)"/><path d="M439 -12Q355 -12 283.0 17.0Q211 46 157.5 98.5Q104 151 74.0 221.0Q44 291 44 373Q44 455 73.5 525.0Q103 595 156.5 647.0Q210 699 282.0 728.0Q354 757 439 757Q524 757 596.0 728.0Q668 699 721.5 647.0Q775 595 804.5 525.0Q834 455 834 373Q834 291 804.0 221.0Q774 151 720.5 98.5Q667 46 595.0 17.0Q523 -12 439 -12ZM439 128Q490 128 533.5 146.0Q577 164 610.0 196.5Q643 229 661.0 274.0Q679 319 679 373Q679 427 661.0 471.5Q643 516 610.0 549.0Q577 582 533.5 599.5Q490 617 439 617Q388 617 344.5 599.5Q301 582 268.0 549.0Q235 516 217.0 471.5Q199 427 199 373Q199 319 217.0 274.0Q235 229 268.0 196.5Q301 164 344.5 146.0Q388 128 439 128ZM597 -90 375 298H535L760 -90Z" transform="translate(1300,0) scale(1.0)"/><path d="M189 298V641H82V745H415V641H310V298ZM443 298V745H562L730 536H675L835 745H954V298H834V619L885 609L708 397H690L522 609L564 619V298Z" transform="translate(2189,430) scale(0.44)"/></g></svg></div>
 
-      <p class="closing" data-anim="u" style="--d:.16s">Each campaign is its own and controls who benefits from it.</p>
+      <p class="closing" data-anim="u" style="--d:.16s">Each campaign is its own and controls who benefits from&nbsp;it.</p>
 
       <p class="scope" data-anim="u">This page covers the records a campaign keeps in its VoteCivic, SignalVote or VeritasAssembly account. It doesn&rsquo;t cover visits to our websites, messages to our team, or card and bank processing, which each company&rsquo;s privacy notice and terms describe.</p>
 
