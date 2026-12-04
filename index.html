@@ -172,7 +172,9 @@ nav a:hover, nav a:focus-visible { color:var(--a3q-orange); }
 /* The one link in this block, in the body-link treatment the companies
    list uses: orange on the raised dark surface, rule under it. */
 .answer a { color:var(--a3q-orange); font-weight:600; text-decoration:none;
-  border-bottom:1px solid var(--a3q-rule-dark); }
+  border-bottom:1px solid var(--a3q-rule-dark);
+  /* its own line, whole phrase together, rule only as wide as the words */
+  display:block; width:max-content; max-width:100%; }
 .answer a:hover, .answer a:focus-visible { border-bottom-color:var(--a3q-orange); }
 
 /* ---- two column prose ---- */
