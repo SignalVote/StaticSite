@@ -169,6 +169,11 @@ nav a:hover, nav a:focus-visible { color:var(--a3q-orange); }
   content:""; position:absolute; left:0; top:0; bottom:0; width:3px;
   background:var(--a3q-orange); transform-origin:top;
 }
+/* The one link in this block, in the body-link treatment the companies
+   list uses: orange on the raised dark surface, rule under it. */
+.answer a { color:var(--a3q-orange); font-weight:600; text-decoration:none;
+  border-bottom:1px solid var(--a3q-rule-dark); }
+.answer a:hover, .answer a:focus-visible { border-bottom-color:var(--a3q-orange); }
 
 /* ---- two column prose ---- */
 .cols { display:grid; gap:clamp(26px,5vw,72px); grid-template-columns:1fr 1fr; margin-top:36px; }
@@ -354,7 +359,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
           <p>We dedicate a company to meeting their needs and living in their world. Our political software companies are the clearest example.</p>
         </div>
       </div>
-      <p class="answer" data-anim="r">Each company keeps its own records. Nothing a campaign puts into one company&rsquo;s product is available to another company.</p>
+      <p class="answer" data-anim="r">Each company keeps its own records. Nothing a campaign puts into one company&rsquo;s product is available to another company. Within each company, every campaign keeps its own work. <a href="/campaign-data-separation/">Why we built it that way</a></p>
     </div>
   </section>
 
@@ -442,6 +447,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
       <ul class="foot-links">
         <!-- LAUNCH 19 Nov 2026: delete the word hidden to show this, with the page. -->
         <li hidden><a href="/news/">News</a></li>
+        <li><a href="/campaign-data-separation/">Campaign Data Separation</a></li>
         <li><a href="/privacy">Privacy</a></li>
         <li><a href="/terms">Terms of use</a></li>
       </ul>
