@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add('js');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campaign Data Privacy and Ownership | A3Q</title>
+<meta name="description" content="Why A3Q builds data privacy and ownership at the campaign level, and what that means for the records a campaign keeps.">
+<script>
+/* Google Tag Manager. Container GTM-5SG8HF32. Emptying the string below
+   switches all tracking off: nothing loads and no cookies are set. The
+   noscript half after <body> carries the same ID and has to change with it. */
+(function(){
+  var GTM_ID = "GTM-5SG8HF32";
+  window.dataLayer = window.dataLayer || [];
+  if(!GTM_ID) return;
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  var s = document.createElement('script'); s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+  document.head.appendChild(s);
+})();
+</script>
+<link rel="canonical" href="https://a3quumsolutions.com/campaign-data-separation/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:title" content="Campaign Data Privacy and Ownership | A3Q">
+<meta property="og:description" content="Why A3Q builds data privacy and ownership at the campaign level, and what that means for the records a campaign keeps.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://a3quumsolutions.com/campaign-data-separation/">
+<meta property="og:image" content="https://a3quumsolutions.com/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A3Q. Better Software for Challenging Markets.">
+<meta property="og:site_name" content="A3Q">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://a3quumsolutions.com/og-card.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDEwMDAiIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjEwMDAiPjxyZWN0IHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjEwMDAiIHJ4PSIwIiBmaWxsPSIjRkY1QTFGIi8+PGcgZmlsbD0iI0ZGRkZGRiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjA1LjIzLDgwMC4wMCkgc2NhbGUoMC44MDUzNywtMC44MDUzNykiPjxwYXRoIGQ9Ik0xMSAwIDI2MyA3NDVINDY5TDcyMSAwSDU1Mkw1MDIgMTUySDIyOUwxNzkgMFpNMjcyIDI4N0g0NTlMMzQ1IDYzOUgzODdaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDApIi8+PC9nPjwvc3ZnPg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Campaign Data Privacy and Ownership",
+  "description": "Why A3Q builds data privacy and ownership at the campaign level, and what that means for the records a campaign keeps.",
+  "url": "https://a3quumsolutions.com/campaign-data-separation/",
+  "publisher": { "@type": "Organization", "name": "Aequum Solutions, Inc." },
+  "mentions": [
+    { "@type": "Organization", "name": "VoteCivic" },
+    { "@type": "Organization", "name": "SignalVote" },
+    { "@type": "Organization", "name": "VeritasAssembly" }
+  ]
+}
+</script>
+<style>
+/* ============================================================
+   A3Q letter page. Same tokens as index.html and the legal
+   pages; source of truth is 07_Design_System_A3Q.
+   A letter, not a sectioned page: no headings below the h1,
+   no cards, no icons, no lists, no image. Type and space only.
+   ============================================================ */
+:root {
+  --a3q-orange:#FF5A1F; --a3q-graphite:#0D0D0D; --a3q-white:#FFFFFF;
+  /* One orange on a dark ground: Orange Deep fails at 3.83:1 on graphite. */
+  --a3q-orange-deep:#FF5A1F;
+  --a3q-light-gray:#F2F2F2; --a3q-raised:#161616;
+  --a3q-text-secondary:#C9C9C9; --a3q-text-secondary-dark:#C9C9C9;
+  --a3q-rule:#2A2A2A; --a3q-rule-dark:#2A2A2A;
+  --a3q-font:'Plus Jakarta Sans','Trebuchet MS',system-ui,sans-serif;
+  --a3q-font-mono:'IBM Plex Mono',ui-monospace,'Courier New',monospace;
+  --gutter:clamp(20px,5vw,72px);
+  --measure:34rem;
+  /* The letter runs wider than the site's 34rem measure. At 19px that is
+     about 75 characters a line, which still reads as a letter and leaves
+     less dead margin on a wide screen. The width is also what keeps the
+     closing line on one line at its 25px cap, which needs 691px. */
+  --letter:45rem;
+}
+*,*::before,*::after { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body {
+  margin:0; background:var(--a3q-graphite); color:var(--a3q-white);
+  font-family:var(--a3q-font); font-size:16px; line-height:1.65; font-weight:400;
+  -webkit-font-smoothing:antialiased; overflow-x:clip;
+}
+img,svg { max-width:100%; }
+.wrap { max-width:1240px; margin:0 auto; padding-left:var(--gutter); padding-right:var(--gutter); }
+
+/* ---- header ---- */
+header { position:sticky; top:0; z-index:20; background:var(--a3q-graphite);
+  border-bottom:1px solid var(--a3q-rule); }
+.bar { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:76px; }
+.logo { height:26px; width:auto; display:block; }
+a.home { display:inline-flex; align-items:center; min-height:44px; }
+.hlink { display:inline-flex; align-items:center; min-height:44px;
+  font-size:16px; font-weight:600; color:var(--a3q-white); text-decoration:none; }
+.hlink:hover, .hlink:focus-visible { color:var(--a3q-orange); }
+
+/* ---- the letter ---- */
+main { padding:clamp(64px,9vw,120px) 0 clamp(72px,10vw,120px); }
+.letter { max-width:var(--letter); }
+
+/* The orange bar the letter opens on. It draws left to right on arrival. */
+.topbar { height:4px; width:100%; background:var(--a3q-orange);
+  transform-origin:left; margin:0 0 34px; }
+.letter .salutation { font-size:17px; line-height:1.5; color:var(--a3q-text-secondary);
+  margin:0 0 22px; }
+.letter h1 { font-size:clamp(32px,5vw,46px); font-weight:800; line-height:1.06;
+  letter-spacing:-1.4px; margin:0 0 34px; }
+.letter p { font-size:clamp(19px,1.45vw,21px); line-height:1.62; margin:0 0 1.3em; }
+.letter p:last-of-type { margin-bottom:0; }
+
+/* ---- signature ---- */
+.sig { margin:52px 0 0; }
+.sigmark { width:124px; height:auto; display:block; }
+.letter .closing { font-size:clamp(21px,2.4vw,25px); line-height:1.4; font-weight:700;
+  letter-spacing:-0.4px; color:var(--a3q-orange); margin:40px 0 0;
+  /* If a narrow window ever does wrap it, split the line evenly rather
+     than dropping one word. The last two words are tied together as
+     well, so no single word can be left on a line by itself. */
+  text-wrap:balance; }
+.letter .scope { font-size:17px; line-height:1.6; color:var(--a3q-text-secondary);
+  margin:72px 0 0; padding-top:26px; border-top:1px solid var(--a3q-rule); }
+
+/* ---- footer ---- */
+footer { background:var(--a3q-graphite); color:var(--a3q-white);
+  border-top:1px solid var(--a3q-rule-dark); padding:clamp(48px,6vw,72px) 0 40px; }
+.foot-top { display:flex; flex-wrap:wrap; gap:32px; justify-content:space-between;
+  align-items:flex-start; }
+footer .logo { height:30px; }
+.foot-meta { color:var(--a3q-text-secondary-dark); font-size:14px; line-height:1.5; }
+.foot-links { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:24px; }
+.foot-links a { display:inline-flex; align-items:center; min-height:44px;
+  color:var(--a3q-white); font-size:14px; font-weight:500; text-decoration:none;
+  border-bottom:1px solid var(--a3q-rule-dark); }
+.foot-links a:hover, .foot-links a:focus-visible { color:var(--a3q-orange);
+  border-bottom-color:var(--a3q-orange); }
+.foot-rule { border:0; border-top:1px solid var(--a3q-rule-dark); margin:40px 0 24px; }
+
+a:focus-visible, button:focus-visible { outline:3px solid var(--a3q-orange); outline-offset:3px; }
+.skip { position:absolute; left:-9999px; color:var(--a3q-white);
+  background:var(--a3q-graphite); font-size:16px; font-weight:600; text-decoration:none; }
+.skip:focus { left:var(--gutter); top:12px; z-index:50;
+  display:inline-flex; align-items:center; min-height:44px; padding:0 20px; }
+
+/* ============================================================
+   Motion. The same idea and the same curve as the homepage:
+   parts arriving and locking into place, each one once, never
+   again. Everything is gated behind prefers-reduced-motion and
+   behind .js on <html>, so a JS failure or a reduced-motion
+   setting leaves the letter static and fully readable.
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-anim] {
+    opacity:0;
+    transition:
+      opacity .72s cubic-bezier(.19,.72,.24,1) var(--d,0s),
+      transform .72s cubic-bezier(.19,.72,.24,1) var(--d,0s),
+      clip-path .86s cubic-bezier(.19,.72,.24,1) var(--d,0s);
+  }
+  .js [data-anim="u"]    { transform:translate3d(0,26px,0); }
+  .js [data-anim="mask"] { clip-path:inset(0 0 100% 0); transform:translate3d(0,14px,0); }
+  .js [data-anim="wipe"] { clip-path:inset(0 100% 0 0); opacity:1; }
+  .js [data-anim="barX"] { transform:scaleX(0); opacity:1; }
+
+  .js [data-anim].in        { opacity:1; transform:none; clip-path:inset(0 0 0 0); }
+  .js [data-anim="barX"].in { transform:scaleX(1); }
+}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5SG8HF32"
+height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="home" href="/" aria-label="A3Q home"><svg class="logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2597.76 847.8"><g fill="#FFFFFF" transform="translate(-11,757.8) scale(1,-1)"><path d="M11 0 263 745H469L721 0H552L502 152H229L179 0ZM272 287H459L345 639H387Z" transform="translate(0,0) scale(1.0)"/><path d="M292 -12Q230 -12 174.0 11.5Q118 35 79.0 78.0Q40 121 27 179L164 225Q181 177 214.0 152.5Q247 128 292 128Q329 128 355.5 142.0Q382 156 397.0 181.5Q412 207 412 241Q412 275 397.5 299.5Q383 324 356.5 337.5Q330 351 292 351Q270 351 248.0 346.0Q226 341 208 332L172 407L363 615H72V745H537V625L341 402L346 465Q413 465 462.5 437.5Q512 410 539.5 361.0Q567 312 567 247Q567 173 531.0 114.0Q495 55 433.0 21.5Q371 -12 292 -12Z" transform="translate(710,0) scale(1.0)"/><path d="M439 -12Q355 -12 283.0 17.0Q211 46 157.5 98.5Q104 151 74.0 221.0Q44 291 44 373Q44 455 73.5 525.0Q103 595 156.5 647.0Q210 699 282.0 728.0Q354 757 439 757Q524 757 596.0 728.0Q668 699 721.5 647.0Q775 595 804.5 525.0Q834 455 834 373Q834 291 804.0 221.0Q774 151 720.5 98.5Q667 46 595.0 17.0Q523 -12 439 -12ZM439 128Q490 128 533.5 146.0Q577 164 610.0 196.5Q643 229 661.0 274.0Q679 319 679 373Q679 427 661.0 471.5Q643 516 610.0 549.0Q577 582 533.5 599.5Q490 617 439 617Q388 617 344.5 599.5Q301 582 268.0 549.0Q235 516 217.0 471.5Q199 427 199 373Q199 319 217.0 274.0Q235 229 268.0 196.5Q301 164 344.5 146.0Q388 128 439 128ZM597 -90 375 298H535L760 -90Z" transform="translate(1300,0) scale(1.0)"/><path d="M189 298V641H82V745H415V641H310V298ZM443 298V745H562L730 536H675L835 745H954V298H834V619L885 609L708 397H690L522 609L564 619V298Z" transform="translate(2189,430) scale(0.44)"/></g></svg></a>
+    <a class="hlink" href="/">Back to a3quumsolutions.com</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="letter">
+
+      <div class="topbar" data-anim="barX"></div>
+
+      <p class="salutation" data-anim="u" style="--d:.10s">To the campaign community,</p>
+
+      <h1 data-anim="mask" style="--d:.18s">Campaign data privacy and ownership</h1>
+
+      <p data-anim="u" style="--d:.30s">We build data privacy and ownership into A3Q at the campaign level because we believe your campaign should own its data and the people closest to the work should decide who can access it.</p>
+
+      <p data-anim="u" style="--d:.00s">You can export your records and take them with you at any time. When you buy a voter list through our platform, we load it into your campaign&rsquo;s database and email you an Excel copy to keep. It&rsquo;s yours.</p>
+
+      <p data-anim="u" style="--d:.00s">Privacy at the campaign level means that when the same address appears on two campaigns&rsquo; walk lists in the same race, what your volunteer learns at that door stays in your campaign&rsquo;s records alone.</p>
+
+      <p data-anim="u" style="--d:.00s">This separation also applies across the companies that use A3Q technology. VoteCivic, SignalVote, and VeritasAssembly each run their own installations of the software on a separate server with a separate database. Campaign records stay within the platform your campaign chooses.</p>
+
+      <div class="sig" data-anim="wipe"><svg class="sigmark" role="img" aria-label="A3Q" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2597.76 847.8"><g fill="#FFFFFF" transform="translate(-11,757.8) scale(1,-1)"><path d="M11 0 263 745H469L721 0H552L502 152H229L179 0ZM272 287H459L345 639H387Z" transform="translate(0,0) scale(1.0)"/><path d="M292 -12Q230 -12 174.0 11.5Q118 35 79.0 78.0Q40 121 27 179L164 225Q181 177 214.0 152.5Q247 128 292 128Q329 128 355.5 142.0Q382 156 397.0 181.5Q412 207 412 241Q412 275 397.5 299.5Q383 324 356.5 337.5Q330 351 292 351Q270 351 248.0 346.0Q226 341 208 332L172 407L363 615H72V745H537V625L341 402L346 465Q413 465 462.5 437.5Q512 410 539.5 361.0Q567 312 567 247Q567 173 531.0 114.0Q495 55 433.0 21.5Q371 -12 292 -12Z" transform="translate(710,0) scale(1.0)"/><path d="M439 -12Q355 -12 283.0 17.0Q211 46 157.5 98.5Q104 151 74.0 221.0Q44 291 44 373Q44 455 73.5 525.0Q103 595 156.5 647.0Q210 699 282.0 728.0Q354 757 439 757Q524 757 596.0 728.0Q668 699 721.5 647.0Q775 595 804.5 525.0Q834 455 834 373Q834 291 804.0 221.0Q774 151 720.5 98.5Q667 46 595.0 17.0Q523 -12 439 -12ZM439 128Q490 128 533.5 146.0Q577 164 610.0 196.5Q643 229 661.0 274.0Q679 319 679 373Q679 427 661.0 471.5Q643 516 610.0 549.0Q577 582 533.5 599.5Q490 617 439 617Q388 617 344.5 599.5Q301 582 268.0 549.0Q235 516 217.0 471.5Q199 427 199 373Q199 319 217.0 274.0Q235 229 268.0 196.5Q301 164 344.5 146.0Q388 128 439 128ZM597 -90 375 298H535L760 -90Z" transform="translate(1300,0) scale(1.0)"/><path d="M189 298V641H82V745H415V641H310V298ZM443 298V745H562L730 536H675L835 745H954V298H834V619L885 609L708 397H690L522 609L564 619V298Z" transform="translate(2189,430) scale(0.44)"/></g></svg></div>
+
+      <p class="closing" data-anim="u" style="--d:.16s">The campaign is yours. Your data is yours. Privacy and ownership are&nbsp;important.</p>
+
+      <p class="scope" data-anim="u">This page covers the records a campaign keeps in VoteCivic, SignalVote or VeritasAssembly. It doesn&rsquo;t cover visits to our websites, messages to our team, or card and bank processing, which each company&rsquo;s privacy notice and terms describe.</p>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <svg class="logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2597.76 847.8"><g fill="#FFFFFF" transform="translate(-11,757.8) scale(1,-1)"><path d="M11 0 263 745H469L721 0H552L502 152H229L179 0ZM272 287H459L345 639H387Z" transform="translate(0,0) scale(1.0)"/><path d="M292 -12Q230 -12 174.0 11.5Q118 35 79.0 78.0Q40 121 27 179L164 225Q181 177 214.0 152.5Q247 128 292 128Q329 128 355.5 142.0Q382 156 397.0 181.5Q412 207 412 241Q412 275 397.5 299.5Q383 324 356.5 337.5Q330 351 292 351Q270 351 248.0 346.0Q226 341 208 332L172 407L363 615H72V745H537V625L341 402L346 465Q413 465 462.5 437.5Q512 410 539.5 361.0Q567 312 567 247Q567 173 531.0 114.0Q495 55 433.0 21.5Q371 -12 292 -12Z" transform="translate(710,0) scale(1.0)"/><path d="M439 -12Q355 -12 283.0 17.0Q211 46 157.5 98.5Q104 151 74.0 221.0Q44 291 44 373Q44 455 73.5 525.0Q103 595 156.5 647.0Q210 699 282.0 728.0Q354 757 439 757Q524 757 596.0 728.0Q668 699 721.5 647.0Q775 595 804.5 525.0Q834 455 834 373Q834 291 804.0 221.0Q774 151 720.5 98.5Q667 46 595.0 17.0Q523 -12 439 -12ZM439 128Q490 128 533.5 146.0Q577 164 610.0 196.5Q643 229 661.0 274.0Q679 319 679 373Q679 427 661.0 471.5Q643 516 610.0 549.0Q577 582 533.5 599.5Q490 617 439 617Q388 617 344.5 599.5Q301 582 268.0 549.0Q235 516 217.0 471.5Q199 427 199 373Q199 319 217.0 274.0Q235 229 268.0 196.5Q301 164 344.5 146.0Q388 128 439 128ZM597 -90 375 298H535L760 -90Z" transform="translate(1300,0) scale(1.0)"/><path d="M189 298V641H82V745H415V641H310V298ZM443 298V745H562L730 536H675L835 745H954V298H834V619L885 609L708 397H690L522 609L564 619V298Z" transform="translate(2189,430) scale(0.44)"/></g></svg>
+        <p class="foot-meta" style="margin-top:18px;max-width:34ch">Software for markets that deserve better and companies to deliver it to them.</p>
+      </div>
+      <ul class="foot-links">
+        <!-- LAUNCH 19 Nov 2026: delete the word hidden to show this, with the page. -->
+        <li hidden><a href="/news/">News</a></li>
+        <li><a href="/campaign-data-separation/">Campaign Data Separation</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms of use</a></li>
+      </ul>
+    </div>
+    <hr class="foot-rule">
+    <p class="foot-meta">&copy; 2026 Aequum Solutions, Inc. Birmingham, Alabama.</p>
+  </div>
+</footer>
+
+<script>
+/* Each part enters once as it reaches the view, then is left alone. Same
+   observer and the same thresholds as the homepage. Without JS, or with
+   reduced motion asked for, nothing here runs and the CSS above never
+   hides anything. */
+(function () {
+  var els = document.querySelectorAll('[data-anim]');
+  if (!els.length) return;
+  if (!('IntersectionObserver' in window)) {
+    for (var i = 0; i < els.length; i++) els[i].classList.add('in');
+    return;
+  }
+  /* No threshold. A clipped element (the signature mid-wipe) reports an
+     intersection ratio of 0 in Chromium, so any threshold above 0 would
+     leave it clipped for good; isIntersecting at ratio 0 is what the
+     homepage relies on as well. */
+  var io = new IntersectionObserver(function (entries) {
+    for (var j = 0; j < entries.length; j++) {
+      if (entries[j].isIntersecting) {
+        entries[j].target.classList.add('in');
+        io.unobserve(entries[j].target);
+      }
+    }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  for (var k = 0; k < els.length; k++) io.observe(els[k]);
+
+  /* Anything already on screen at load enters now rather than waiting for a
+     scroll, so a reader who never scrolls still sees a finished page. */
+  requestAnimationFrame(function () {
+    for (var m = 0; m < els.length; m++) {
+      var r = els[m].getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) {
+        els[m].classList.add('in');
+        io.unobserve(els[m]);
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>
