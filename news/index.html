@@ -1,4 +1,34 @@
 <!DOCTYPE html>
+<!-- ============================================================
+     PUBLISHING /news/ AND THE RELEASE IT LINKS TO
+
+     Both pages go live together, on Steph's go (D187). In order:
+
+     1. The dateline. The release still reads December 1, 2026, in the
+        visible text, in the entry below, and in datePublished in the
+        NewsArticle JSON-LD. Set all three to the day it actually
+        publishes. Google checks datePublished against the visible date.
+     2. robots. Switch both pages from noindex,nofollow to
+        index,follow,max-image-preview:large.
+     3. The draft banners. Delete the .draftflag block on each page and
+        the .draftflag CSS rule with it.
+     4. sitemap.xml. Add https://a3quumsolutions.com/news/ and
+        https://a3quumsolutions.com/news/a3q-launch/.
+     5. The footer News link. Remove the word hidden from the News <li>
+        on every page that carries the footer link list: index.html,
+        privacy/, terms/, campaign-data-separation/, campus/ua/,
+        campus/auburn/, and both pages here. The campus copies pair with
+        ua.astro in marketing-sites, or the next A3Q rebuild drops it.
+     6. The share image. og:image on both pages is the site card,
+        og-card.png, and so is the NewsArticle image. If Social Media and
+        Launch sends a 1200x627 release card, swap both and set
+        og:image:alt to match it.
+
+     ADDING A LATER ANNOUNCEMENT, once this one is live:
+     a new folder under /news/ built from the release page, a new
+     <li class="post"> at the top of the list, and its URL in sitemap.xml.
+     The list page itself does not change.
+     ============================================================ -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -86,10 +116,29 @@ h1 { font-size:clamp(32px,5vw,46px); font-weight:800; line-height:1.06;
 .lede { font-size:19px; line-height:1.58; margin:0 0 1.2em; }
 main h2 { font-size:21px; font-weight:700; line-height:1.24; letter-spacing:-0.4px;
   margin:44px 0 12px; }
-main p { font-size:17px; line-height:1.68; margin:0 0 15px; }
+main p { font-size:clamp(19px,1.45vw,21px); line-height:1.62; margin:0 0 16px; }
 main ul { margin:0 0 18px; padding-left:22px; }
-main li { font-size:17px; line-height:1.68; margin-bottom:9px; }
+main li { font-size:clamp(19px,1.45vw,21px); line-height:1.62; margin-bottom:10px; }
 main a { color:var(--a3q-orange-deep); font-weight:600; }
+
+/* ---- the announcement list ----
+   One <li class="post"> per announcement, newest first: date, headline
+   linking to its folder, one-paragraph blurb. Adding an announcement is a
+   new <li> here and a new folder under /news/, nothing else. ---- */
+main ul.postlist { list-style:none; margin:40px 0 0; padding:0; }
+main ul.postlist > li { margin:0; padding:30px 0;
+  border-top:1px solid var(--a3q-rule); }
+main ul.postlist > li:last-child { border-bottom:1px solid var(--a3q-rule); }
+.postlist .date { font-family:var(--a3q-font-mono); font-size:14px; font-weight:500;
+  letter-spacing:0.06em; text-transform:uppercase; color:var(--a3q-text-secondary);
+  margin:0 0 10px; }
+.postlist h2 { font-size:clamp(22px,2.2vw,26px); font-weight:700; line-height:1.22;
+  letter-spacing:-0.5px; margin:0 0 10px; }
+.postlist h2 a { color:var(--a3q-white); font-weight:700; text-decoration:none;
+  border-bottom:1px solid var(--a3q-rule); }
+.postlist h2 a:hover, .postlist h2 a:focus-visible { color:var(--a3q-orange);
+  border-bottom-color:var(--a3q-orange); }
+.postlist .blurb { color:var(--a3q-text-secondary); margin:0; }
 main strong { font-weight:700; }
 .note { border-left:3px solid var(--a3q-orange); padding-left:clamp(18px,2.6vw,26px);
   margin:26px 0 30px; }
@@ -172,15 +221,19 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     <p class="lede">Announcements from A3Q.</p>
 
     <div class="draftflag">
-      <p><b>NOT YET APPROVED TO PUBLISH.</b> This index and the release it links
-      to go live together on 1 Dec 2026, after R-430 and R-434 land. Delete this
-      banner and its <code>.draftflag</code> CSS rule, switch both robots metas to
-      <code>index,follow,max-image-preview:large</code>, unhide the footer News
-      link on every page, and add both URLs to sitemap.xml.</p>
+      <p><b>NOT YET PUBLISHED.</b> This index and the release it links to go
+      live together, on Steph&rsquo;s go (D187). The publish checklist is the
+      comment at the top of this file: the dateline, the robots metas, the
+      sitemap entries, the footer link and the share image, in order. Delete
+      this banner and its <code>.draftflag</code> CSS rule as part of it.</p>
+      <p>To add a later announcement once this one is live: a new folder under
+      <code>/news/</code> built from this release page, a new
+      <code>&lt;li class="post"&gt;</code> at the top of the list below, and
+      its URL in <code>sitemap.xml</code>. Nothing else changes.</p>
     </div>
 
     <ul class="postlist">
-      <li>
+      <li class="post">
         <p class="date">December 1, 2026</p>
         <h2><a href="/news/a3q-launch/">Birmingham-Based A3Q Introduces Connected Campaign Management Platform</a></h2>
         <p class="blurb">A3Q is introducing a campaign management platform that connects
@@ -202,8 +255,9 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
       <ul class="foot-links">
         <!-- LAUNCH 19 Nov 2026: delete the word hidden to show this, with the page. -->
         <li hidden><a href="/news/">News</a></li>
-        <li><a href="/privacy">Privacy</a></li>
-        <li><a href="/terms">Terms of use</a></li>
+        <li><a href="/campaign-data-separation/">Campaign Data Separation</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms of use</a></li>
       </ul>
     </div>
     <hr class="foot-rule">
