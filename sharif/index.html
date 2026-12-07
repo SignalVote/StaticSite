@@ -3,7 +3,10 @@
   var NAME = /^[a-z0-9_]+$/;
   var EVENT = /^ev-[0-9]{4}-[a-z]{4}$/;
   var PLATFORMS = ["facebook","instagram","linkedin","google","hubspot","branddeliver","bing","youtube","x","twitter","tiktok","reddit","meta","a3q","newswire"];
-  function rep(v) { v = String(v || ''); return NAME.test(v) && PLATFORMS.indexOf(v) === -1 ? v : ''; }
+  // Handles are lowercase; a link retyped with a capital still credits the rep
+  // (R-570). It also means a platform written as Facebook is still read as a
+  // platform rather than falling through as a rep.
+  function rep(v) { v = String(v || '').toLowerCase(); return NAME.test(v) && PLATFORMS.indexOf(v) === -1 ? v : ''; }
   function piece(v) { v = String(v || ''); return NAME.test(v) ? v : ''; }
   // Codes are lowercase; a printed EV-2610-PACS still counts.
   function ev(v) { v = String(v || '').toLowerCase(); return EVENT.test(v) ? v : ''; }
@@ -20,7 +23,7 @@
     return out;
   }
   return { rep: rep, piece: piece, ev: ev, path: path, fromSearch: fromSearch };
-})();</script><script>(function(){const cardEvents = [{"slug":"patel","brand":"a3q","code":"ev-2610-pacs","start":"2026-10-15","end":"2026-10-15"},{"slug":"petelos","brand":"a3q","code":"ev-2611-yrnf","start":"2026-11-13","end":"2026-11-15"},{"slug":"bimes","brand":"a3q","code":"ev-2611-aapc","start":"2026-11-17","end":"2026-11-17"},{"slug":"parker","brand":"a3q","code":"ev-2611-aapc","start":"2026-11-17","end":"2026-11-17"},{"slug":"bartels","brand":"a3q","code":"ev-2611-aapc","start":"2026-11-17","end":"2026-11-17"},{"slug":"hallmark","brand":"a3q","code":"ev-2611-bcaa","start":"2026-11-18","end":"2026-11-18"},{"slug":"bartels","brand":"a3q","code":"ev-2611-bcaa","start":"2026-11-18","end":"2026-11-18"},{"slug":"sharif","brand":"a3q","code":"ev-2611-bcaa","start":"2026-11-18","end":"2026-11-18"},{"slug":"hallmark","brand":"a3q","code":"ev-2611-nlcs","start":"2026-11-19","end":"2026-11-21"},{"slug":"parker","brand":"a3q","code":"ev-2611-nlcs","start":"2026-11-18","end":"2026-11-21"},{"slug":"patel","brand":"a3q","code":"ev-2611-nlcs","start":"2026-11-18","end":"2026-11-21"},{"slug":"bimes","brand":"a3q","code":"ev-2611-nlcs","start":"2026-11-18","end":"2026-11-21"},{"slug":"bostany","brand":"a3q","code":"ev-2611-nlcs","start":"2026-11-18","end":"2026-11-21"},{"slug":"frost","brand":"a3q","code":"ev-2611-nlcs","start":"2026-11-18","end":"2026-11-21"},{"slug":"parker","brand":"a3q","code":"ev-2612-cepc","start":"2026-12-08","end":"2026-12-08"},{"slug":"patel","brand":"a3q","code":"ev-2612-cepc","start":"2026-12-08","end":"2026-12-08"},{"slug":"hallmark","brand":"a3q","code":"ev-2612-cepc","start":"2026-12-08","end":"2026-12-08"}];
+})();</script><script>(function(){const cardEvents = [{"slug":"patel","brand":"a3q","code":"ev-2610-pacs","start":"2026-10-15","end":"2026-10-15"},{"slug":"petelos","brand":"a3q","code":"ev-2611-yrnf","start":"2026-11-13","end":"2026-11-15"},{"slug":"bimes","brand":"a3q","code":"ev-2611-aapc","start":"2026-11-17","end":"2026-11-17"},{"slug":"bartels","brand":"a3q","code":"ev-2611-aapc","start":"2026-11-17","end":"2026-11-17"},{"slug":"hallmark","brand":"a3q","code":"ev-2611-bcaa","start":"2026-11-18","end":"2026-11-18"},{"slug":"bartels","brand":"a3q","code":"ev-2611-bcaa","start":"2026-11-18","end":"2026-11-18"},{"slug":"sharif","brand":"a3q","code":"ev-2611-bcaa","start":"2026-11-18","end":"2026-11-18"},{"slug":"hallmark","brand":"a3q","code":"ev-2611-nlcs","start":"2026-11-19","end":"2026-11-21"},{"slug":"patel","brand":"a3q","code":"ev-2611-nlcs","start":"2026-11-18","end":"2026-11-21"},{"slug":"bimes","brand":"a3q","code":"ev-2611-nlcs","start":"2026-11-18","end":"2026-11-21"},{"slug":"bostany","brand":"a3q","code":"ev-2611-nlcs","start":"2026-11-18","end":"2026-11-21"},{"slug":"frost","brand":"a3q","code":"ev-2611-nlcs","start":"2026-11-18","end":"2026-11-21"},{"slug":"patel","brand":"a3q","code":"ev-2612-cepc","start":"2026-12-08","end":"2026-12-08"},{"slug":"hallmark","brand":"a3q","code":"ev-2612-cepc","start":"2026-12-08","end":"2026-12-08"}];
 
       // Tag this card with an event code while a show is running.
       //
