@@ -4,14 +4,18 @@
 
      Both pages go live together, on Steph's go (D187). In order:
 
-     1. The dateline. The release still reads December 1, 2026, in the
-        visible text, in the entry below, and in datePublished in the
-        NewsArticle JSON-LD. Set all three to the day it actually
-        publishes. Google checks datePublished against the visible date.
+     1. The dateline is set to 8 Dec 2026 in all three places: the
+        release's visible date, the entry below, and datePublished in the
+        NewsArticle JSON-LD. Nothing to do unless the date moves again.
      2. robots. Switch both pages from noindex,nofollow to
-        index,follow,max-image-preview:large.
-     3. The draft banners. Delete the .draftflag block on each page and
-        the .draftflag CSS rule with it.
+        index,follow,max-image-preview:large. The release is already live
+        and unlinked at its URL, still noindex (R-586).
+     3. The draft banner. The release page's banner and CSS are already
+        gone. Delete the .draftflag block and CSS rule on this page.
+     3b. The release page's header link reads "Back to
+        a3quumsolutions.com" while /news/ does not exist. Set it back to
+        <a class="hlink" href="/news/">All news</a> when this page goes
+        live.
      4. sitemap.xml. Add https://a3quumsolutions.com/news/ and
         https://a3quumsolutions.com/news/a3q-launch/.
      5. The footer News link. Remove the word hidden from the News <li>
@@ -221,20 +225,15 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     <p class="lede">Announcements from A3Q.</p>
 
     <div class="draftflag">
-      <p><b>NOT YET PUBLISHED.</b> This index and the release it links to go
-      live together, on Steph&rsquo;s go (D187). The publish checklist is the
-      comment at the top of this file: the dateline, the robots metas, the
-      sitemap entries, the footer link and the share image, in order. Delete
-      this banner and its <code>.draftflag</code> CSS rule as part of it.</p>
-      <p>To add a later announcement once this one is live: a new folder under
-      <code>/news/</code> built from this release page, a new
-      <code>&lt;li class="post"&gt;</code> at the top of the list below, and
-      its URL in <code>sitemap.xml</code>. Nothing else changes.</p>
+      <p><b>NOT YET PUBLISHED.</b> The release itself is live and unlinked at
+      /news/a3q-launch/ (R-586). This index goes live Tuesday 8 Dec on
+      Steph&rsquo;s go, before the A3Q LinkedIn post. The checklist is the
+      comment at the top of this file.</p>
     </div>
 
     <ul class="postlist">
       <li class="post">
-        <p class="date">December 1, 2026</p>
+        <p class="date">December 8, 2026</p>
         <h2><a href="/news/a3q-launch/">Birmingham-Based A3Q Introduces Connected Campaign Management Platform</a></h2>
         <p class="blurb">A3Q is introducing a campaign management platform that connects
         fundraising, finance, compliance, field operations, and team coordination in
