@@ -16,8 +16,12 @@
         a3quumsolutions.com" while /news/ does not exist. Set it back to
         <a class="hlink" href="/news/">All news</a> when this page goes
         live.
-     4. sitemap.xml. Add https://a3quumsolutions.com/news/ and
-        https://a3quumsolutions.com/news/a3q-launch/.
+     4. sitemap.xml. Add both URLs, with lastmod, as Measurement asked
+        in R-607. No other URL in the file carries lastmod today:
+          <url><loc>https://a3quumsolutions.com/news/</loc><lastmod>2026-12-08</lastmod></url>
+          <url><loc>https://a3quumsolutions.com/news/a3q-launch/</loc><lastmod>2026-12-08</lastmod></url>
+        If the release changes after it is published, move lastmod,
+        article:modified_time and dateModified together.
      5. The footer News link. Remove the word hidden from the News <li>
         on every page that carries the footer link list: index.html,
         privacy/, terms/, campaign-data-separation/, campus/ua/,
