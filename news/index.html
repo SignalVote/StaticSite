@@ -1,41 +1,12 @@
 <!DOCTYPE html>
 <!-- ============================================================
-     PUBLISHING /news/ AND THE RELEASE IT LINKS TO
+     ADDING AN ANNOUNCEMENT
+     A new folder under /news/ built from the release page, a new
+     <li class="post"> at the top of the list below, and its URL in
+     sitemap.xml with a lastmod. This page itself does not change.
 
-     Both pages go live together, on Steph's go (D187). In order:
-
-     1. The dateline is set to 8 Dec 2026 in all three places: the
-        release's visible date, the entry below, and datePublished in the
-        NewsArticle JSON-LD. Nothing to do unless the date moves again.
-     2. robots. Switch both pages from noindex,nofollow to
-        index,follow,max-image-preview:large. The release is already live
-        and unlinked at its URL, still noindex (R-586).
-     3. The draft banner. The release page's banner and CSS are already
-        gone. Delete the .draftflag block and CSS rule on this page.
-     3b. The release page's header link reads "Back to
-        a3quumsolutions.com" while /news/ does not exist. Set it back to
-        <a class="hlink" href="/news/">All news</a> when this page goes
-        live.
-     4. sitemap.xml. Add both URLs, with lastmod, as Measurement asked
-        in R-607. No other URL in the file carries lastmod today:
-          <url><loc>https://a3quumsolutions.com/news/</loc><lastmod>2026-12-08</lastmod></url>
-          <url><loc>https://a3quumsolutions.com/news/a3q-launch/</loc><lastmod>2026-12-08</lastmod></url>
-        If the release changes after it is published, move lastmod,
-        article:modified_time and dateModified together.
-     5. The footer News link. Remove the word hidden from the News <li>
-        on every page that carries the footer link list: index.html,
-        privacy/, terms/, campaign-data-separation/, campus/ua/,
-        campus/auburn/, and both pages here. The campus copies pair with
-        ua.astro in marketing-sites, or the next A3Q rebuild drops it.
-     6. The share image. og:image on both pages is the site card,
-        og-card.png, and so is the NewsArticle image. If Social Media and
-        Launch sends a 1200x627 release card, swap both and set
-        og:image:alt to match it.
-
-     ADDING A LATER ANNOUNCEMENT, once this one is live:
-     a new folder under /news/ built from the release page, a new
-     <li class="post"> at the top of the list, and its URL in sitemap.xml.
-     The list page itself does not change.
+     If a published release is edited afterwards, move its lastmod in
+     sitemap.xml, its article:modified_time and its dateModified together.
      ============================================================ -->
 <html lang="en">
 <head>
@@ -58,7 +29,7 @@
 })();
 </script>
 <link rel="canonical" href="https://a3quumsolutions.com/news/">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:title" content="News">
 <meta property="og:description" content="Announcements from A3Q.">
 <meta property="og:type" content="website">
@@ -203,9 +174,6 @@ a:focus-visible, button:focus-visible { outline:3px solid var(--a3q-orange); out
 .brandlinks a { color:var(--a3q-orange-deep); text-decoration:none;
   border-bottom:2px solid currentColor; }
 @media (min-width:760px) { .brandlinks { grid-template-columns:repeat(3,1fr); gap:28px; } }
-/* Delete this rule with the banner it styles. */
-.draftflag { border:2px dashed var(--a3q-orange); padding:16px 20px; margin:0 0 36px;
-  font-family:var(--a3q-font-mono); font-size:13px; line-height:1.6; color:var(--a3q-white); }
 </style>
 
 </head>
@@ -228,13 +196,6 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     <h1>News</h1>
     <p class="lede">Announcements from A3Q.</p>
 
-    <div class="draftflag">
-      <p><b>NOT YET PUBLISHED.</b> The release itself is live and unlinked at
-      /news/a3q-launch/ (R-586). This index goes live Tuesday 8 Dec on
-      Steph&rsquo;s go, before the A3Q LinkedIn post. The checklist is the
-      comment at the top of this file.</p>
-    </div>
-
     <ul class="postlist">
       <li class="post">
         <p class="date">December 8, 2026</p>
@@ -254,8 +215,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
         <p class="foot-meta" style="margin-top:18px;max-width:34ch">Software for markets that deserve better and companies to deliver it to them.</p>
       </div>
       <ul class="foot-links">
-        <!-- LAUNCH 19 Nov 2026: delete the word hidden to show this, with the page. -->
-        <li hidden><a href="/news/">News</a></li>
+        <li><a href="/news/">News</a></li>
         <li><a href="/campaign-data-separation/">Campaign Data Separation</a></li>
         <li><a href="/privacy/">Privacy</a></li>
         <li><a href="/terms/">Terms of use</a></li>
