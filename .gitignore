@@ -1,0 +1,3 @@
+# IndexNow submission logs, one file per push, written by
+# scripts/indexnow.mjs. Kept as a run artifact in CI; not part of the site.
+.indexnow-logs/
