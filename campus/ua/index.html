@@ -187,7 +187,11 @@ footer.site .foot-rule { border:0; border-top:1px solid var(--a3q-rule-dark); ma
 
 /* ---- close + form ---- */
 .campus .close .wrap{ display:grid; grid-template-columns:1.55fr 1fr; gap:64px; align-items:start; }
-.campus .form{ margin-top:32px; display:grid; gap:18px; }.campus [hidden]{ display:none !important; }
+.campus .form{ margin-top:32px; display:grid; gap:18px; }
+/* An author display rule beats the hidden attribute, so form.hidden = true
+   in the submit script did nothing and the form stayed on screen with its
+   button reading Sending... This puts hidden back in charge. */
+.campus [hidden]{ display:none !important; }
 .campus .frow{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
 .campus .field{ display:flex; flex-direction:column; gap:7px; }
 .campus .field label{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em;
@@ -331,7 +335,10 @@ Birmingham, Alabama
   var NAME = /^[a-z0-9_]+$/;
   var EVENT = /^ev-[0-9]{4}-[a-z]{4}$/;
   var PLATFORMS = ["facebook","instagram","linkedin","google","hubspot","branddeliver","bing","youtube","x","twitter","tiktok","reddit","meta","a3q","newswire"];
-  function rep(v) { v = String(v || ''); return NAME.test(v) && PLATFORMS.indexOf(v) === -1 ? v : ''; }
+  // Handles are lowercase; a link retyped with a capital still credits the rep
+  // (R-570). It also means a platform written as Facebook is still read as a
+  // platform rather than falling through as a rep.
+  function rep(v) { v = String(v || '').toLowerCase(); return NAME.test(v) && PLATFORMS.indexOf(v) === -1 ? v : ''; }
   function piece(v) { v = String(v || ''); return NAME.test(v) ? v : ''; }
   // Codes are lowercase; a printed EV-2610-PACS still counts.
   function ev(v) { v = String(v || '').toLowerCase(); return EVENT.test(v) ? v : ''; }
@@ -394,6 +401,7 @@ Birmingham, Alabama
   // value is NOT a rep, this one writes the same value out. x and meta are
   // legacy spellings on the HubSpot property and still write, so an old link
   // keeps attributing; new links should carry twitter and facebook (R-311).
+  // a3q and newswire added for the Dec 2026 launch (R-441).
   var PLATFORMS = ['facebook', 'instagram', 'linkedin', 'google', 'hubspot',
     'branddeliver', 'bing', 'youtube', 'x', 'twitter', 'tiktok', 'reddit', 'meta',
     'a3q', 'newswire'];
@@ -611,29 +619,4 @@ const ATTRIBUTION_FIELDS = ["source_rep","source_piece","events_attended","acqui
       });
   });
 })();
-})();</script> <script>
-/* Sections rise as they come into view. The class is added here rather than in
-   the markup, so a reader with JS off sees the page normally, and a reader who
-   has asked for reduced motion is skipped before anything is touched. */
-(function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !('IntersectionObserver' in window)) return;
-  var blocks = document.querySelectorAll('.campus section > .wrap');
-  if (!blocks.length) return;
-  var i;
-  for (i = 0; i < blocks.length; i++) blocks[i].classList.add('reveal');
-  var io = new IntersectionObserver(function (entries) {
-    for (var n = 0; n < entries.length; n++) {
-      if (!entries[n].isIntersecting) continue;
-      entries[n].target.classList.add('shown');
-      io.unobserve(entries[n].target);
-    }
-  }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
-  for (i = 0; i < blocks.length; i++) io.observe(blocks[i]);
-  // Nothing is left invisible if the observer never fires.
-  setTimeout(function () {
-    for (var k = 0; k < blocks.length; k++) blocks[k].classList.add('shown');
-  }, 2500);
-})();
-</script>
-</body> </html>
+})();</script> <script type="module">(function(){var a=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(!(a||!("IntersectionObserver"in window))){var t=document.querySelectorAll(".campus section > .wrap");if(t.length){var e;for(e=0;e<t.length;e++)t[e].classList.add("reveal");var n=new IntersectionObserver(function(r){for(var o=0;o<r.length;o++)r[o].isIntersecting&&(r[o].target.classList.add("shown"),n.unobserve(r[o].target))},{threshold:.08,rootMargin:"0px 0px -6% 0px"});for(e=0;e<t.length;e++)n.observe(t[e]);setTimeout(function(){for(var r=0;r<t.length;r++)t[r].classList.add("shown")},2500)}}})();</script> </body> </html>
