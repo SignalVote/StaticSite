@@ -398,7 +398,7 @@ footer.site .foot-rule { border:0; border-top:1px solid var(--a3q-rule-dark); ma
       <div class="nm">Tom Bartels</div>
       <div class="rl">President &amp; Chief Executive Officer, A3Q</div>
       <div class="ct">
-        <a href="mailto:tom@a3quumsolutions.com">tom@a3quumsolutions.com</a><br>
+        <span class="a3qmail">tom [at] a3quumsolutions [dot] com</span><br>
         Birmingham, Alabama
       </div>
     </div>
@@ -595,8 +595,16 @@ const ATTRIBUTION_FIELDS = ["source_rep","source_piece","events_attended","acqui
   var msg  = document.getElementById('enquiry-msg');
   var err  = document.getElementById('enquiry-err');
   var btn  = document.getElementById('f-submit');
+  /* Address assembled at runtime by design. Do not put a literal address
+     back; the readable fallback in the card markup covers no-JavaScript. */
+  var A3QP = ['tom','a3quumsolutions','com'];
+  var MAIL = A3QP[0] + String.fromCharCode(64) + A3QP[1] + '.' + A3QP[2];
+  var a3qm = document.querySelectorAll('.a3qmail');
+  for (var a3qi = 0; a3qi < a3qm.length; a3qi++) {
+    a3qm[a3qi].innerHTML = '<a href="mailto:' + MAIL + '">' + MAIL + '</a>';
+  }
+
   if (!form || !msg) return;
-  var MAIL = 'tom@a3quumsolutions.com';
 
   // The two section buttons preselect "Reaching out as".
   document.querySelectorAll('[data-as]').forEach(function (el) {
