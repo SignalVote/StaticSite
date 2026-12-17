@@ -2,11 +2,19 @@
          an event code with them before anything else runs. --><script>window.a3qAttrRules = window.a3qAttrRules || (function () {
   var NAME = /^[a-z0-9_]+$/;
   var EVENT = /^ev-[0-9]{4}-[a-z]{4}$/;
-  var PLATFORMS = ["facebook","instagram","linkedin","google","hubspot","branddeliver","bing","youtube","x","twitter","tiktok","reddit","meta","a3q","newswire"];
+  var PLATFORMS = ["facebook","instagram","linkedin","google","hubspot","branddeliver","bing","youtube","x","twitter","tiktok","reddit","meta","a3q","newswire","substack"];
+  var DIRECTORY = "directory_listings";
   // Handles are lowercase; a link retyped with a capital still credits the rep
   // (R-570). It also means a platform written as Facebook is still read as a
   // platform rather than falling through as a rep.
   function rep(v) { v = String(v || '').toLowerCase(); return NAME.test(v) && PLATFORMS.indexOf(v) === -1 ? v : ''; }
+  // A software directory sends its own name as utm_source, which matches NAME
+  // and would otherwise be credited to a rep of that name. Keyed on the
+  // campaign, so a new directory needs no deploy. R-702.
+  function directory(cp) { return String(cp || '').trim().toLowerCase() === DIRECTORY; }
+  // The rep slot, read with this arrival's campaign in hand. Use this wherever
+  // the campaign is available; rep() alone cannot see it.
+  function repFor(v, cp) { return directory(cp) ? '' : rep(v); }
   function piece(v) { v = String(v || ''); return NAME.test(v) ? v : ''; }
   // Codes are lowercase; a printed EV-2610-PACS still counts.
   function ev(v) { v = String(v || '').toLowerCase(); return EVENT.test(v) ? v : ''; }
@@ -14,7 +22,7 @@
   // The fields for a page that has only its own query string to go on.
   function fromSearch(search) {
     function qp(k) { try { return (new URLSearchParams(search).get(k) || '').trim(); } catch (e) { return ''; } }
-    var r = rep(qp('utm_source')), p = piece(qp('utm_content')), e = ev(qp('utm_campaign'));
+    var r = repFor(qp('utm_source'), qp('utm_campaign')), p = piece(qp('utm_content')), e = ev(qp('utm_campaign'));
     var out = [];
     if (r) out.push({ name: 'source_rep', value: r });
     if (p) out.push({ name: 'source_piece', value: p });
@@ -22,7 +30,7 @@
     out.push({ name: 'acquisition_path', value: path(r, e) });
     return out;
   }
-  return { rep: rep, piece: piece, ev: ev, path: path, fromSearch: fromSearch };
+  return { rep: rep, repFor: repFor, directory: directory, piece: piece, ev: ev, path: path, fromSearch: fromSearch };
 })();</script><script>(function(){const cardEvents = [{"slug":"patel","brand":"a3q","code":"ev-2610-pacs","start":"2026-10-15","end":"2026-10-15"},{"slug":"petelos","brand":"a3q","code":"ev-2611-yrnf","start":"2026-11-13","end":"2026-11-15"},{"slug":"bimes","brand":"a3q","code":"ev-2611-aapc","start":"2026-11-17","end":"2026-11-17"},{"slug":"bartels","brand":"a3q","code":"ev-2611-aapc","start":"2026-11-17","end":"2026-11-17"},{"slug":"hallmark","brand":"a3q","code":"ev-2611-bcaa","start":"2026-11-18","end":"2026-11-18"},{"slug":"bartels","brand":"a3q","code":"ev-2611-bcaa","start":"2026-11-18","end":"2026-11-18"},{"slug":"sharif","brand":"a3q","code":"ev-2611-bcaa","start":"2026-11-18","end":"2026-11-18"},{"slug":"hallmark","brand":"a3q","code":"ev-2611-nlcs","start":"2026-11-19","end":"2026-11-21"},{"slug":"patel","brand":"a3q","code":"ev-2611-nlcs","start":"2026-11-18","end":"2026-11-21"},{"slug":"bimes","brand":"a3q","code":"ev-2611-nlcs","start":"2026-11-18","end":"2026-11-21"},{"slug":"bostany","brand":"a3q","code":"ev-2611-nlcs","start":"2026-11-18","end":"2026-11-21"},{"slug":"frost","brand":"a3q","code":"ev-2611-nlcs","start":"2026-11-18","end":"2026-11-21"},{"slug":"patel","brand":"a3q","code":"ev-2612-cepc","start":"2026-12-08","end":"2026-12-08"},{"slug":"hallmark","brand":"a3q","code":"ev-2612-cepc","start":"2026-12-08","end":"2026-12-08"},{"slug":"petelos","brand":"a3q","code":"ev-2701-kyqd","start":"2027-01-08","end":"2027-01-08"},{"slug":"petelos","brand":"a3q","code":"ev-2702-msqd","start":"2027-02-01","end":"2027-02-01"},{"slug":"petelos","brand":"a3q","code":"ev-2703-njqd","start":"2027-03-29","end":"2027-03-29"},{"slug":"hallmark","brand":"a3q","code":"ev-2708-laqd","start":"2027-08-05","end":"2027-08-05"}];
 
       // Tag this card with an event code while a show is running.
@@ -130,7 +138,7 @@
          apple-mobile-web-app-title: the page title is the person's name, which
          is a better label under the icon than the brand would be. --><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><!-- Relative on purpose: on /adil/ this resolves to /adil/manifest.webmanifest,
            whose start_url is the canonical card URL. See pages/[slug]/manifest.webmanifest. -->
-      <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0D0D0D"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet"><script>/* A3Q form tracking fields. The one source for window.a3qFormFields().
+      <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0D0D0D"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet"><script>/* Form tracking fields. The one source for window.a3qFormFields().
  *
  * Loaded on every page of every brand: inline through <FormFields /> on Astro
  * pages, and as /touch.js on the hand-written static pages. Do not copy it.
@@ -160,7 +168,7 @@
  * Where event, channel, campaign and platform come from, in order:
  *   1. the form page's own URL, if it carries any of them (used as a set);
  *   2. otherwise the stored first arrival: the event from /attr.js
- *      (window.vcAttribution, VoteCivic and Veritas) when it has one, else
+ *      (window.vcAttribution, on the sites that load it) when it has one, else
  *      a3q_touch, and the channel and campaign from a3q_touch.
  *
  * A field with no valid value is left out, never sent blank. source_list is not
@@ -176,10 +184,16 @@
   // value is NOT a rep, this one writes the same value out. x and meta are
   // legacy spellings on the HubSpot property and still write, so an old link
   // keeps attributing; new links should carry twitter and facebook (R-311).
-  // a3q and newswire added for the Dec 2026 launch (R-441).
+  // Two more values added for the Dec 2026 launch (R-441), and substack for
+  // the newsletter's links back to the site (R-703).
   var PLATFORMS = ['facebook', 'instagram', 'linkedin', 'google', 'hubspot',
     'branddeliver', 'bing', 'youtube', 'x', 'twitter', 'tiktok', 'reddit', 'meta',
-    'a3q', 'newswire'];
+    'a3q', 'newswire', 'substack'];
+  // The campaign every software directory listing carries. MUST MATCH
+  // DIRECTORY_CAMPAIGN in @shared/attribution.ts, for the same reason the
+  // platform list is duplicated here: this file cannot import from there.
+  var DIRECTORY = 'directory_listings';
+  var NAME = /^[a-z0-9_]+$/;
   var KEY = 'a3q_touch';
 
   function qp(k) {
@@ -192,11 +206,22 @@
   function cleanCp(v) { return String(v || '').trim().toLowerCase(); }
   // Exact match, lowercase. The property is a single select, so anything else
   // posts, returns 200 and is dropped from the contact.
-  function validPf(v) { v = String(v || '').toLowerCase(); return PLATFORMS.indexOf(v) !== -1 ? v : ''; }
+  //
+  // A directory listing is the exception (R-702): the directory sends its own
+  // name as utm_source and that name IS the platform, so it is accepted on the
+  // pattern instead of the list, and a new directory needs no deploy. The
+  // single-select caveat still applies, so each directory needs its option on
+  // the property or the value posts and is dropped.
+  function validPf(v, cp) {
+    v = String(v || '').toLowerCase();
+    if (PLATFORMS.indexOf(v) !== -1) return v;
+    return (cleanCp(cp) === DIRECTORY && NAME.test(v)) ? v : '';
+  }
 
+  var urlCp = cleanCp(qp('utm_campaign'));
   var fromUrl = {
     ev: validEv(qp('utm_campaign')), ch: validCh(qp('utm_medium')),
-    cp: cleanCp(qp('utm_campaign')), pf: validPf(qp('utm_source')),
+    cp: urlCp, pf: validPf(qp('utm_source'), urlCp),
   };
   // A post shared with only utm_source counts as a tagged arrival now, so a
   // click from a platform is recorded even without a medium or campaign.
@@ -212,7 +237,7 @@
       var o = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (!o) return null;
       if (!(o.t > 0) || Date.now() - o.t > TTL) { localStorage.removeItem(KEY); return null; }
-      return { ev: validEv(o.ev), ch: validCh(o.ch), cp: cleanCp(o.cp), pf: validPf(o.pf) };
+      return { ev: validEv(o.ev), ch: validCh(o.ch), cp: cleanCp(o.cp), pf: validPf(o.pf, o.cp) };
     } catch (e) { return null; }
   }
   function save(b) {
@@ -271,8 +296,8 @@
       if (fields[i].name === 'brands') brand = String(fields[i].value || '');
     }
     if (/@example\.com$/i.test(email.trim())) out.push({ name: 'test_record', value: 'true' });
-    // Each brand also gets a flag of its own (D24, R-081): brand_a3q,
-    // brand_signalvote, brand_veritasassembly, brand_votecivic. They exist so a
+    // Each brand also gets a flag of its own (D24, R-081): brand_ plus that
+    // brand's own `brands` value. They exist so a
     // brand can be filtered in HubSpot without parsing the shared `brands`
     // value, which holds one brand today but is the field every form already
     // sends. The name is built from that value, so a new brand needs no change

@@ -334,11 +334,19 @@ Birmingham, Alabama
            so those answers go into the message, labelled. --> <form class="form" id="enquiry" novalidate> <div class="frow"> <div class="field"> <label for="f-name">Name</label> <input id="f-name" name="name" type="text" autocomplete="name" required> </div> <div class="field"> <label for="f-email">Email</label> <input id="f-email" name="email" type="email" autocomplete="email" required> </div> </div> <div class="frow"> <div class="field"> <label for="f-as">Reaching out as</label> <select id="f-as" name="reaching_out_as"> <option>Faculty or program lead</option> <option>Student organization</option> <option>Other</option> </select> </div> <div class="field"> <label for="f-dept">Department or organization <span class="opt">(optional)</span></label> <input id="f-dept" name="company" type="text" autocomplete="organization"> </div> </div> <div class="frow"> <div class="field"> <label for="f-size">Approximate group size <span class="opt">(optional)</span></label> <input id="f-size" name="group_size" type="text"> </div> <div class="field"> <label for="f-when">Rough timing <span class="opt">(optional)</span></label> <input id="f-when" name="timing" type="text" placeholder="e.g. this fall"> </div> </div> <div class="field"> <label for="f-msg">What you have in mind</label> <textarea id="f-msg" name="message" required></textarea> </div> <div class="hp" aria-hidden="true"> <label for="f-hp">Leave this field empty</label> <input id="f-hp" name="website" type="text" tabindex="-1" autocomplete="off"> </div> <p class="formerr" id="enquiry-err" role="alert" hidden></p> <button type="submit" id="f-submit">Send</button> </form> <div class="formmsg" id="enquiry-msg" role="status" hidden></div> </div> </div></section> <div class="legal"> <div class="wrap"> <p>This proposal is for discussion. It does not represent an existing partnership or endorsement by The University of Alabama.</p> </div> </div> </main> <footer class="site"> <div class="site-wrap"> <div class="foot-top"> <div> <svg class="logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2597.76 847.8"><g fill="#FFFFFF" transform="translate(-11,757.8) scale(1,-1)"><path d="M11 0 263 745H469L721 0H552L502 152H229L179 0ZM272 287H459L345 639H387Z" transform="translate(0,0) scale(1.0)"></path><path d="M292 -12Q230 -12 174.0 11.5Q118 35 79.0 78.0Q40 121 27 179L164 225Q181 177 214.0 152.5Q247 128 292 128Q329 128 355.5 142.0Q382 156 397.0 181.5Q412 207 412 241Q412 275 397.5 299.5Q383 324 356.5 337.5Q330 351 292 351Q270 351 248.0 346.0Q226 341 208 332L172 407L363 615H72V745H537V625L341 402L346 465Q413 465 462.5 437.5Q512 410 539.5 361.0Q567 312 567 247Q567 173 531.0 114.0Q495 55 433.0 21.5Q371 -12 292 -12Z" transform="translate(710,0) scale(1.0)"></path><path d="M439 -12Q355 -12 283.0 17.0Q211 46 157.5 98.5Q104 151 74.0 221.0Q44 291 44 373Q44 455 73.5 525.0Q103 595 156.5 647.0Q210 699 282.0 728.0Q354 757 439 757Q524 757 596.0 728.0Q668 699 721.5 647.0Q775 595 804.5 525.0Q834 455 834 373Q834 291 804.0 221.0Q774 151 720.5 98.5Q667 46 595.0 17.0Q523 -12 439 -12ZM439 128Q490 128 533.5 146.0Q577 164 610.0 196.5Q643 229 661.0 274.0Q679 319 679 373Q679 427 661.0 471.5Q643 516 610.0 549.0Q577 582 533.5 599.5Q490 617 439 617Q388 617 344.5 599.5Q301 582 268.0 549.0Q235 516 217.0 471.5Q199 427 199 373Q199 319 217.0 274.0Q235 229 268.0 196.5Q301 164 344.5 146.0Q388 128 439 128ZM597 -90 375 298H535L760 -90Z" transform="translate(1300,0) scale(1.0)"></path><path d="M189 298V641H82V745H415V641H310V298ZM443 298V745H562L730 536H675L835 745H954V298H834V619L885 609L708 397H690L522 609L564 619V298Z" transform="translate(2189,430) scale(0.44)"></path></g></svg> <p class="foot-meta" style="margin-top:18px;max-width:34ch">Software for markets that deserve better and companies to deliver it to them.</p> </div> <ul class="foot-links"> <li><a href="/news/">News</a></li> <li><a href="/campaign-data-separation/">Campaign Data Separation</a></li> <li><a href="/privacy">Privacy</a></li> <li><a href="/terms">Terms of use</a></li> </ul> </div> <hr class="foot-rule"> <p class="foot-meta">600 Beacon Pkwy W, Suite 440, Birmingham, AL 35209</p> <p class="foot-meta">&copy; 2026 Aequum Solutions, Inc.</p> </div> </footer> <script>window.a3qAttrRules = window.a3qAttrRules || (function () {
   var NAME = /^[a-z0-9_]+$/;
   var EVENT = /^ev-[0-9]{4}-[a-z]{4}$/;
-  var PLATFORMS = ["facebook","instagram","linkedin","google","hubspot","branddeliver","bing","youtube","x","twitter","tiktok","reddit","meta","a3q","newswire"];
+  var PLATFORMS = ["facebook","instagram","linkedin","google","hubspot","branddeliver","bing","youtube","x","twitter","tiktok","reddit","meta","a3q","newswire","substack"];
+  var DIRECTORY = "directory_listings";
   // Handles are lowercase; a link retyped with a capital still credits the rep
   // (R-570). It also means a platform written as Facebook is still read as a
   // platform rather than falling through as a rep.
   function rep(v) { v = String(v || '').toLowerCase(); return NAME.test(v) && PLATFORMS.indexOf(v) === -1 ? v : ''; }
+  // A software directory sends its own name as utm_source, which matches NAME
+  // and would otherwise be credited to a rep of that name. Keyed on the
+  // campaign, so a new directory needs no deploy. R-702.
+  function directory(cp) { return String(cp || '').trim().toLowerCase() === DIRECTORY; }
+  // The rep slot, read with this arrival's campaign in hand. Use this wherever
+  // the campaign is available; rep() alone cannot see it.
+  function repFor(v, cp) { return directory(cp) ? '' : rep(v); }
   function piece(v) { v = String(v || ''); return NAME.test(v) ? v : ''; }
   // Codes are lowercase; a printed EV-2610-PACS still counts.
   function ev(v) { v = String(v || '').toLowerCase(); return EVENT.test(v) ? v : ''; }
@@ -346,7 +354,7 @@ Birmingham, Alabama
   // The fields for a page that has only its own query string to go on.
   function fromSearch(search) {
     function qp(k) { try { return (new URLSearchParams(search).get(k) || '').trim(); } catch (e) { return ''; } }
-    var r = rep(qp('utm_source')), p = piece(qp('utm_content')), e = ev(qp('utm_campaign'));
+    var r = repFor(qp('utm_source'), qp('utm_campaign')), p = piece(qp('utm_content')), e = ev(qp('utm_campaign'));
     var out = [];
     if (r) out.push({ name: 'source_rep', value: r });
     if (p) out.push({ name: 'source_piece', value: p });
@@ -354,8 +362,8 @@ Birmingham, Alabama
     out.push({ name: 'acquisition_path', value: path(r, e) });
     return out;
   }
-  return { rep: rep, piece: piece, ev: ev, path: path, fromSearch: fromSearch };
-})();</script> <script>/* A3Q form tracking fields. The one source for window.a3qFormFields().
+  return { rep: rep, repFor: repFor, directory: directory, piece: piece, ev: ev, path: path, fromSearch: fromSearch };
+})();</script> <script>/* Form tracking fields. The one source for window.a3qFormFields().
  *
  * Loaded on every page of every brand: inline through <FormFields /> on Astro
  * pages, and as /touch.js on the hand-written static pages. Do not copy it.
@@ -385,7 +393,7 @@ Birmingham, Alabama
  * Where event, channel, campaign and platform come from, in order:
  *   1. the form page's own URL, if it carries any of them (used as a set);
  *   2. otherwise the stored first arrival: the event from /attr.js
- *      (window.vcAttribution, VoteCivic and Veritas) when it has one, else
+ *      (window.vcAttribution, on the sites that load it) when it has one, else
  *      a3q_touch, and the channel and campaign from a3q_touch.
  *
  * A field with no valid value is left out, never sent blank. source_list is not
@@ -401,10 +409,16 @@ Birmingham, Alabama
   // value is NOT a rep, this one writes the same value out. x and meta are
   // legacy spellings on the HubSpot property and still write, so an old link
   // keeps attributing; new links should carry twitter and facebook (R-311).
-  // a3q and newswire added for the Dec 2026 launch (R-441).
+  // Two more values added for the Dec 2026 launch (R-441), and substack for
+  // the newsletter's links back to the site (R-703).
   var PLATFORMS = ['facebook', 'instagram', 'linkedin', 'google', 'hubspot',
     'branddeliver', 'bing', 'youtube', 'x', 'twitter', 'tiktok', 'reddit', 'meta',
-    'a3q', 'newswire'];
+    'a3q', 'newswire', 'substack'];
+  // The campaign every software directory listing carries. MUST MATCH
+  // DIRECTORY_CAMPAIGN in @shared/attribution.ts, for the same reason the
+  // platform list is duplicated here: this file cannot import from there.
+  var DIRECTORY = 'directory_listings';
+  var NAME = /^[a-z0-9_]+$/;
   var KEY = 'a3q_touch';
 
   function qp(k) {
@@ -417,11 +431,22 @@ Birmingham, Alabama
   function cleanCp(v) { return String(v || '').trim().toLowerCase(); }
   // Exact match, lowercase. The property is a single select, so anything else
   // posts, returns 200 and is dropped from the contact.
-  function validPf(v) { v = String(v || '').toLowerCase(); return PLATFORMS.indexOf(v) !== -1 ? v : ''; }
+  //
+  // A directory listing is the exception (R-702): the directory sends its own
+  // name as utm_source and that name IS the platform, so it is accepted on the
+  // pattern instead of the list, and a new directory needs no deploy. The
+  // single-select caveat still applies, so each directory needs its option on
+  // the property or the value posts and is dropped.
+  function validPf(v, cp) {
+    v = String(v || '').toLowerCase();
+    if (PLATFORMS.indexOf(v) !== -1) return v;
+    return (cleanCp(cp) === DIRECTORY && NAME.test(v)) ? v : '';
+  }
 
+  var urlCp = cleanCp(qp('utm_campaign'));
   var fromUrl = {
     ev: validEv(qp('utm_campaign')), ch: validCh(qp('utm_medium')),
-    cp: cleanCp(qp('utm_campaign')), pf: validPf(qp('utm_source')),
+    cp: urlCp, pf: validPf(qp('utm_source'), urlCp),
   };
   // A post shared with only utm_source counts as a tagged arrival now, so a
   // click from a platform is recorded even without a medium or campaign.
@@ -437,7 +462,7 @@ Birmingham, Alabama
       var o = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (!o) return null;
       if (!(o.t > 0) || Date.now() - o.t > TTL) { localStorage.removeItem(KEY); return null; }
-      return { ev: validEv(o.ev), ch: validCh(o.ch), cp: cleanCp(o.cp), pf: validPf(o.pf) };
+      return { ev: validEv(o.ev), ch: validCh(o.ch), cp: cleanCp(o.cp), pf: validPf(o.pf, o.cp) };
     } catch (e) { return null; }
   }
   function save(b) {
@@ -496,8 +521,8 @@ Birmingham, Alabama
       if (fields[i].name === 'brands') brand = String(fields[i].value || '');
     }
     if (/@example\.com$/i.test(email.trim())) out.push({ name: 'test_record', value: 'true' });
-    // Each brand also gets a flag of its own (D24, R-081): brand_a3q,
-    // brand_signalvote, brand_veritasassembly, brand_votecivic. They exist so a
+    // Each brand also gets a flag of its own (D24, R-081): brand_ plus that
+    // brand's own `brands` value. They exist so a
     // brand can be filtered in HubSpot without parsing the shared `brands`
     // value, which holds one brand today but is the field every form already
     // sends. The name is built from that value, so a new brand needs no change
