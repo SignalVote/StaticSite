@@ -38,19 +38,40 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Aequum Solutions, Inc.",
-  "alternateName": "A3Q",
-  "url": "https://a3quumsolutions.com/",
-  "logo": "https://a3quumsolutions.com/apple-touch-icon.png",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "600 Beacon Pkwy W, Suite 440",
-    "addressLocality": "Birmingham",
-    "addressRegion": "AL",
-    "postalCode": "35209",
-    "addressCountry": "US"
-  }
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://a3quumsolutions.com/#organization",
+      "name": "Aequum Solutions, Inc.",
+      "alternateName": [
+        "A3Q",
+        "Aequum Solutions"
+      ],
+      "url": "https://a3quumsolutions.com/",
+      "logo": "https://a3quumsolutions.com/apple-touch-icon.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "600 Beacon Pkwy W, Suite 440",
+        "addressLocality": "Birmingham",
+        "addressRegion": "AL",
+        "postalCode": "35209",
+        "addressCountry": "US"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://a3quumsolutions.com/#website",
+      "name": "A3Q",
+      "alternateName": [
+        "Aequum Solutions",
+        "a3quumsolutions.com"
+      ],
+      "url": "https://a3quumsolutions.com/",
+      "publisher": {
+        "@id": "https://a3quumsolutions.com/#organization"
+      }
+    }
+  ]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
