@@ -38,15 +38,44 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "NewsArticle",
-  "headline": "Birmingham Startup A3Q Launches Software for Political Campaigns",
-  "description": "Campaign teams can manage fundraising, finances, fieldwork, and filing in one connected platform.",
-  "datePublished": "2026-12-08",
-  "dateModified": "2026-12-08",
-  "image": "https://a3quumsolutions.com/assets/A3Q_launch_announcement_static_2400x1254.png",
-  "url": "https://a3quumsolutions.com/news/a3q-launch/",
-  "mainEntityOfPage": "https://a3quumsolutions.com/news/a3q-launch/",
-  "publisher": { "@id": "https://a3quumsolutions.com/#organization" }
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "Birmingham Startup A3Q Launches Software for Political Campaigns",
+      "description": "Campaign teams can manage fundraising, finances, fieldwork, and filing in one connected platform.",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "image": "https://a3quumsolutions.com/assets/A3Q_launch_announcement_static_2400x1254.png",
+      "url": "https://a3quumsolutions.com/news/a3q-launch/",
+      "mainEntityOfPage": "https://a3quumsolutions.com/news/a3q-launch/",
+      "publisher": {
+        "@id": "https://a3quumsolutions.com/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://a3quumsolutions.com/#organization",
+      "name": "Aequum Solutions, Inc.",
+      "alternateName": [
+        "A3Q",
+        "Aequum Solutions"
+      ],
+      "url": "https://a3quumsolutions.com/",
+      "telephone": "+1-205-946-4100",
+      "sameAs": [
+        "https://www.linkedin.com/company/143888468/"
+      ],
+      "logo": "https://a3quumsolutions.com/apple-touch-icon.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "600 Beacon Pkwy W, Suite 440",
+        "addressLocality": "Birmingham",
+        "addressRegion": "AL",
+        "postalCode": "35209",
+        "addressCountry": "US"
+      }
+    }
+  ]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
