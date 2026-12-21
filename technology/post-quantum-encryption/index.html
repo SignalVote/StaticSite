@@ -378,6 +378,12 @@ header nav a.here { color:var(--a3q-orange); }
   color:var(--a3q-text-secondary); margin-bottom:14px; }
 .legend span { display:inline-flex; align-items:center; gap:7px; }
 
+/* Figure 3's chart is drawn by script, so its on-chart words are not in the
+   served HTML. This line and the list below carry them. */
+.tl-bracket { font-size:15.5px; line-height:1.5; color:var(--a3q-white);
+  font-weight:600; margin:18px 0 0; padding-left:14px;
+  border-left:3px solid var(--a3q-orange); }
+
 /* The milestone detail is written out here as well as shown on the chart,
    so it is in the page for search engines, AI crawlers, screen readers and
    anyone who never hovers. The chart is the quick read; this is the record. */
@@ -626,6 +632,8 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
       <p class="swipe-hint">Swipe to see the full timeline &rarr;</p>
       <div class="tl-scroll"><svg class="tl-svg" id="policy-svg" viewBox="0 0 780 250" role="img" aria-label="Policy timeline. August 2024, NIST publishes ML-KEM. June 2026, the White House sets a federal deadline. October 2026, NIST finalizes its phase-out plan. December 2026, the NSA and nine technology companies urge acceleration, and A3Q moves. End of 2030, the federal deadline and the start of NIST's phase-out. After 2035, the old math is no longer allowed. Each milestone is written out in the list that follows."></svg></div>
       <div class="tooltip" id="policy-tip" role="status" aria-live="polite"></div>
+
+      <p class="tl-bracket">A3Q moved in December 2026: four years before the federal deadline, which doesn&rsquo;t apply to campaigns.</p>
 
       <ul class="tl-detail">
         <li><span class="d">Aug 2024</span><span class="l">NIST publishes ML-KEM</span><span class="x">NIST releases FIPS 203, the first official U.S. standard for quantum-resistant key agreement.</span></li>
