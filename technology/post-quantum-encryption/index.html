@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum-Resistant Encryption for Campaign Data | A3Q</title>
+<meta name="description" content="Encrypted traffic recorded today could be read years from now. A3Q CTO Adil Patel explains the risk and what A3Q changed.">
+<script>
+/* Google Tag Manager. Container GTM-5SG8HF32. Emptying the string below
+   switches all tracking off: nothing loads and no cookies are set. The
+   noscript half after <body> carries the same ID and has to change with it. */
+(function(){
+  var GTM_ID = "GTM-5SG8HF32";
+  window.dataLayer = window.dataLayer || [];
+  if(!GTM_ID) return;
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  var s = document.createElement('script'); s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+  document.head.appendChild(s);
+})();
+</script>
+<link rel="canonical" href="https://a3quumsolutions.com/technology/post-quantum-encryption/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:title" content="Recorded Today, Read Tomorrow: Why We Moved to Quantum-Resistant Encryption">
+<meta property="og:description" content="Encrypted traffic recorded today could be read years from now. A3Q CTO Adil Patel explains the risk and what A3Q changed.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://a3quumsolutions.com/technology/post-quantum-encryption/">
+<meta property="og:image" content="https://a3quumsolutions.com/assets/A3Q_quantum_resistant_encryption_card_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A3Q. Recorded today, read tomorrow: why we moved to quantum-resistant encryption.">
+<meta property="og:site_name" content="A3Q">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://a3quumsolutions.com/assets/A3Q_quantum_resistant_encryption_card_1200x630.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDEwMDAiIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjEwMDAiPjxyZWN0IHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjEwMDAiIHJ4PSIwIiBmaWxsPSIjRkY1QTFGIi8+PGcgZmlsbD0iI0ZGRkZGRiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjA1LjIzLDgwMC4wMCkgc2NhbGUoMC44MDUzNywtMC44MDUzNykiPjxwYXRoIGQ9Ik0xMSAwIDI2MyA3NDVINDY5TDcyMSAwSDU1Mkw1MDIgMTUySDIyOUwxNzkgMFpNMjcyIDI4N0g0NTlMMzQ1IDYzOUgzODdaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDApIi8+PC9nPjwvc3ZnPg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://a3quumsolutions.com/technology/post-quantum-encryption/#article",
+      "headline": "Recorded Today, Read Tomorrow: Why We Moved to Quantum-Resistant Encryption",
+      "description": "Encrypted traffic recorded today could be read years from now. A3Q CTO Adil Patel explains the risk and what A3Q changed.",
+      "articleSection": "Security",
+      "datePublished": "2026-12-22T09:00:00-06:00",
+      "dateModified": "2026-12-22T09:00:00-06:00",
+      "image": "https://a3quumsolutions.com/assets/A3Q_quantum_resistant_encryption_card_1200x630.png",
+      "url": "https://a3quumsolutions.com/technology/post-quantum-encryption/",
+      "mainEntityOfPage": "https://a3quumsolutions.com/technology/post-quantum-encryption/",
+      "inLanguage": "en-US",
+      "wordCount": 1680,
+      "timeRequired": "PT6M",
+      "author": {
+        "@type": "Person",
+        "name": "Adil Patel",
+        "jobTitle": "Chief Technology Officer",
+        "worksFor": {
+          "@id": "https://a3quumsolutions.com/#organization"
+        }
+      },
+      "publisher": {
+        "@id": "https://a3quumsolutions.com/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://a3quumsolutions.com/technology/#page"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://a3quumsolutions.com/#organization",
+      "name": "Aequum Solutions, Inc.",
+      "alternateName": [
+        "A3Q",
+        "Aequum Solutions"
+      ],
+      "description": "We build software for markets that deserve better. Then we create companies to bring it to the people who need it.",
+      "url": "https://a3quumsolutions.com/",
+      "telephone": "+1-205-946-4100",
+      "sameAs": [
+        "https://www.linkedin.com/company/143888468/"
+      ],
+      "logo": "https://a3quumsolutions.com/apple-touch-icon.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "600 Beacon Pkwy W, Suite 440",
+        "addressLocality": "Birmingham",
+        "addressRegion": "AL",
+        "postalCode": "35209",
+        "addressCountry": "US"
+      }
+    }
+  ]
+}
+</script>
+<style>
+/* ============================================================
+   A3Q legal pages. Tokens are the same block as index.html;
+   source of truth is 07_Design_System_A3Q.
+   ============================================================ */
+:root {
+  --a3q-orange:#FF5A1F; --a3q-graphite:#0D0D0D; --a3q-white:#FFFFFF;
+  /* One orange on a dark ground: Orange Deep fails at 3.83:1 on graphite. */
+  --a3q-orange-deep:#FF5A1F;
+  --a3q-light-gray:#F2F2F2; --a3q-raised:#161616;
+  --a3q-text-secondary:#C9C9C9; --a3q-text-secondary-dark:#C9C9C9;
+  --a3q-rule:#2A2A2A; --a3q-rule-dark:#2A2A2A;
+  --a3q-font:'Plus Jakarta Sans','Trebuchet MS',system-ui,sans-serif;
+  --a3q-font-mono:'IBM Plex Mono',ui-monospace,'Courier New',monospace;
+  --gutter:clamp(20px,5vw,72px);
+}
+*,*::before,*::after { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body {
+  margin:0; background:var(--a3q-graphite); color:var(--a3q-white);
+  font-family:var(--a3q-font); font-size:16px; line-height:1.65; font-weight:400;
+  -webkit-font-smoothing:antialiased; overflow-x:clip;
+}
+img,svg { max-width:100%; }
+.wrap { max-width:1240px; margin:0 auto; padding-left:var(--gutter); padding-right:var(--gutter); }
+
+/* ---- header: reduced, no section nav, because there are no sections here ---- */
+header { position:sticky; top:0; z-index:20; background:var(--a3q-graphite);
+  border-bottom:1px solid var(--a3q-rule); }
+.bar { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:76px; }
+.logo { height:26px; width:auto; display:block; }
+a.home { display:inline-flex; align-items:center; min-height:44px; }
+.hlink { display:inline-flex; align-items:center; min-height:44px;
+  font-size:16px; font-weight:600; color:var(--a3q-white); text-decoration:none; }
+.hlink:hover, .hlink:focus-visible { color:var(--a3q-orange); }
+
+/* ---- document ---- */
+main { padding:clamp(48px,7vw,86px) 0 clamp(64px,9vw,104px); }
+.doc { max-width:70ch; }
+h1 { font-size:clamp(32px,5vw,46px); font-weight:800; line-height:1.06;
+  letter-spacing:-1.4px; margin:0 0 14px; }
+.updated { font-size:14px; color:var(--a3q-text-secondary); margin:0 0 14px; }
+.crumb { font-size:14px; color:var(--a3q-text-secondary); margin:0 0 40px;
+  padding-bottom:16px; border-bottom:1px solid var(--a3q-rule); }
+.crumb a { display:inline-block; padding:4px 0; color:var(--a3q-orange-deep);
+  font-weight:600; text-decoration:none; }
+.crumb a:hover, .crumb a:focus-visible { text-decoration:underline; }
+.lede { font-size:19px; line-height:1.58; margin:0 0 1.2em; }
+main h2 { font-size:21px; font-weight:700; line-height:1.24; letter-spacing:-0.4px;
+  margin:44px 0 12px; }
+main p { font-size:clamp(19px,1.45vw,21px); line-height:1.62; margin:0 0 16px; }
+main ul { margin:0 0 18px; padding-left:22px; }
+main li { font-size:clamp(19px,1.45vw,21px); line-height:1.62; margin-bottom:10px; }
+main a { color:var(--a3q-orange-deep); font-weight:600; }
+
+/* ---- the announcement list ----
+   One <li class="post"> per announcement, newest first: date, headline
+   linking to its folder, one-paragraph blurb. Adding an announcement is a
+   new <li> here and a new folder under /news/, nothing else. ---- */
+main ul.postlist { list-style:none; margin:40px 0 0; padding:0; }
+main ul.postlist > li { margin:0; padding:30px 0;
+  border-top:1px solid var(--a3q-rule); }
+main ul.postlist > li:last-child { border-bottom:1px solid var(--a3q-rule); }
+.postlist .date { font-family:var(--a3q-font-mono); font-size:14px; font-weight:500;
+  letter-spacing:0.06em; text-transform:uppercase; color:var(--a3q-text-secondary);
+  margin:0 0 10px; }
+.postlist h2 { font-size:clamp(22px,2.2vw,26px); font-weight:700; line-height:1.22;
+  letter-spacing:-0.5px; margin:0 0 10px; }
+.postlist h2 a { color:var(--a3q-white); font-weight:700; text-decoration:none;
+  border-bottom:1px solid var(--a3q-rule); }
+.postlist h2 a:hover, .postlist h2 a:focus-visible { color:var(--a3q-orange);
+  border-bottom-color:var(--a3q-orange); }
+.postlist .blurb { color:var(--a3q-text-secondary); margin:0; }
+main strong { font-weight:700; }
+.note { border-left:3px solid var(--a3q-orange); padding-left:clamp(18px,2.6vw,26px);
+  margin:26px 0 30px; }
+.note p { font-size:17px; font-weight:600; margin-bottom:10px; }
+
+/* ---- the address, assembled at runtime; the markup holds the fallback ---- */
+.a3qmail { font-weight:700; }
+.a3qmail a { color:var(--a3q-orange-deep); text-decoration:none;
+  border-bottom:2px solid currentColor; }
+
+/* ---- footer ---- */
+footer { background:var(--a3q-graphite); color:var(--a3q-white);
+  border-top:1px solid var(--a3q-rule-dark); padding:clamp(48px,6vw,72px) 0 40px; }
+.foot-top { display:flex; flex-wrap:wrap; gap:32px; justify-content:space-between;
+  align-items:flex-start; }
+footer .logo { height:30px; }
+.foot-meta { color:var(--a3q-text-secondary-dark); font-size:14px; line-height:1.5; }
+.foot-links { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:24px; }
+.foot-links a { display:inline-flex; align-items:center; min-height:44px;
+  color:var(--a3q-white); font-size:14px; font-weight:500; text-decoration:none;
+  border-bottom:1px solid var(--a3q-rule-dark); }
+.foot-links a:hover, .foot-links a:focus-visible { color:var(--a3q-orange);
+  border-bottom-color:var(--a3q-orange); }
+.foot-rule { border:0; border-top:1px solid var(--a3q-rule-dark); margin:40px 0 24px; }
+
+a:focus-visible, button:focus-visible { outline:3px solid var(--a3q-orange); outline-offset:3px; }
+.skip { position:absolute; left:-9999px; color:var(--a3q-white);
+  background:var(--a3q-graphite); font-size:16px; font-weight:600; text-decoration:none; }
+.skip:focus { left:var(--gutter); top:12px; z-index:50;
+  display:inline-flex; align-items:center; min-height:44px; padding:0 20px; }
+</style>
+<style>
+/* the section nav, same shape as the homepage's */
+header nav ul { list-style:none; display:flex; flex-wrap:wrap; gap:clamp(14px,2vw,30px);
+  margin:0; padding:0; }
+header nav a { display:inline-flex; align-items:center; min-height:44px;
+  color:var(--a3q-white); font-size:15px; font-weight:600; text-decoration:none; }
+header nav a:hover, header nav a:focus-visible { color:var(--a3q-orange); }
+header nav a.here { color:var(--a3q-orange); }
+.phone-only { display:none; }
+/* On a phone the homepage hides its section nav rather than let a sticky
+   header eat a fifth of the screen. These pages do the same and show the
+   back link the other hand-built pages use, so there is still a way home. */
+@media (max-width:620px) {
+  header nav { display:none; }
+  .phone-only { display:inline-flex; }
+}
+
+/* ============================================================
+   TECHNOLOGY SECTION
+   Landing page and article template. Tokens come from the shell
+   block above; nothing new is invented here.
+
+   On colour: the source mockup separated "exposed" from "protected"
+   with red and teal. A3Q's palette carries one accent on a dark
+   ground and the brand rules bar red and blue, so state is carried
+   by the padlock icon and a written label first, with orange
+   reserved for the protected state and a warm grey for the exposed
+   one. Nothing depends on colour alone, which is also what
+   colour-blind readers need.
+   ============================================================ */
+
+.t-hero { padding:clamp(44px,6vw,76px) 0 clamp(26px,3.4vw,38px); }
+.eyebrow { font-family:var(--a3q-font-mono); font-size:13px; font-weight:500;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--a3q-orange); margin:0 0 16px; }
+.t-hero h1 { font-size:clamp(32px,5vw,46px); font-weight:800; line-height:1.06;
+  letter-spacing:-1.4px; margin:0 0 18px; max-width:18ch; }
+.t-hero .intro { font-size:clamp(18px,1.5vw,21px); line-height:1.6;
+  color:var(--a3q-text-secondary); max-width:62ch; margin:0; }
+
+/* ---- featured article, then the rest newest first ----
+   Adding an article: a new folder under /technology/, a new
+   <li class="t-item"> at the top of the list below, and its URL in
+   sitemap.xml. To change which article is featured, move its content
+   into <article class="t-feature"> and drop the previous feature into
+   the list. Nothing else on this page changes. ---- */
+.t-feature { display:block; margin:clamp(34px,4.6vw,52px) 0 0;
+  padding:clamp(26px,3.4vw,38px); background:var(--a3q-raised);
+  border:1px solid var(--a3q-rule); border-left:3px solid var(--a3q-orange); }
+.t-cat { font-family:var(--a3q-font-mono); font-size:12px; font-weight:500;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--a3q-orange); margin:0 0 12px; }
+.t-feature h2 { font-size:clamp(23px,2.6vw,32px); font-weight:700; line-height:1.18;
+  letter-spacing:-0.7px; margin:0 0 14px; max-width:24ch; }
+.t-feature h2 a { color:var(--a3q-white); text-decoration:none; }
+.t-feature h2 a:hover, .t-feature h2 a:focus-visible { color:var(--a3q-orange); }
+.t-feature .t-sum { font-size:19px; line-height:1.58; color:var(--a3q-text-secondary);
+  max-width:60ch; margin:0 0 16px; }
+.t-byline { font-family:var(--a3q-font-mono); font-size:13px;
+  color:var(--a3q-text-secondary); margin:0; }
+
+.t-list { list-style:none; margin:clamp(30px,4vw,44px) 0 0; padding:0; }
+.t-item { border-top:1px solid var(--a3q-rule); padding:28px 0; }
+.t-item:last-child { border-bottom:1px solid var(--a3q-rule); }
+.t-item h3 { font-size:clamp(19px,1.9vw,23px); font-weight:700; line-height:1.24;
+  letter-spacing:-0.4px; margin:0 0 10px; }
+.t-item h3 a { color:var(--a3q-white); text-decoration:none; }
+.t-item h3 a:hover, .t-item h3 a:focus-visible { color:var(--a3q-orange); }
+.t-item p { color:var(--a3q-text-secondary); margin:0; max-width:62ch; font-size:17.5px; }
+
+/* ---- article ---- */
+.art { max-width:none; }
+.art-head { max-width:46rem; }
+.art-head h1 { font-size:clamp(31px,4.6vw,44px); font-weight:800; line-height:1.07;
+  letter-spacing:-1.3px; margin:0 0 18px; }
+.art-head .dek { font-size:clamp(19px,1.6vw,22px); line-height:1.55;
+  color:var(--a3q-text-secondary); margin:0 0 26px; }
+.art-byline { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:baseline;
+  font-family:var(--a3q-font-mono); font-size:13.5px; color:var(--a3q-text-secondary);
+  padding-top:18px; border-top:1px solid var(--a3q-rule); margin:0 0 clamp(34px,4.4vw,48px); }
+.art-byline b { color:var(--a3q-white); font-weight:600; }
+
+.prose { max-width:42rem; }
+.prose p { font-size:clamp(19px,1.4vw,21px); line-height:1.66; margin:0 0 20px; }
+.prose h2 { font-size:clamp(22px,2.3vw,27px); font-weight:700; line-height:1.2;
+  letter-spacing:-0.6px; margin:clamp(44px,5.4vw,62px) 0 16px;
+  padding-top:22px; border-top:1px solid var(--a3q-rule); scroll-margin-top:92px; }
+.prose h2 .sec-num { display:block; font-family:var(--a3q-font-mono); font-size:12px;
+  font-weight:500; letter-spacing:.12em; color:var(--a3q-orange); margin-bottom:8px;
+  letter-spacing:.14em; }
+.prose ol, .prose ul { margin:0 0 20px; padding-left:24px; }
+.prose li { font-size:clamp(19px,1.4vw,21px); line-height:1.64; margin-bottom:12px; }
+.prose a { color:var(--a3q-orange-deep); font-weight:600; }
+.prose strong { font-weight:700; color:var(--a3q-white); }
+
+.opening { border-left:3px solid var(--a3q-orange);
+  padding:2px 0 2px clamp(18px,2.6vw,26px); margin:0 0 24px; }
+.opening p { font-size:clamp(19px,1.6vw,22px); line-height:1.56; margin:0; }
+.turn { font-size:clamp(18px,1.5vw,20px) !important; font-weight:700;
+  color:var(--a3q-orange) !important; margin:0 0 30px !important; }
+.closer { font-size:clamp(23px,2.4vw,29px); font-weight:800; letter-spacing:-0.6px;
+  margin:4px 0 26px !important; }
+.about-author { font-size:16px !important; color:var(--a3q-text-secondary);
+  border-top:1px solid var(--a3q-rule); padding-top:16px; }
+
+/* ---- figures ---- */
+.fig-wrap { max-width:52rem; margin:clamp(30px,4vw,42px) 0; }
+.fig { background:var(--a3q-raised); border:1px solid var(--a3q-rule);
+  padding:clamp(20px,2.6vw,28px); }
+.fig-num { font-family:var(--a3q-font-mono); font-size:12px; font-weight:500;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--a3q-orange); margin:0 0 8px; }
+.fig-title { font-size:clamp(17px,1.6vw,20px); font-weight:700; line-height:1.3;
+  letter-spacing:-0.3px; margin:0 0 8px; }
+.fig-sub { font-size:16px; line-height:1.5; color:var(--a3q-text-secondary); margin:0 0 20px; }
+.fig-note { margin-top:18px; padding-top:12px; border-top:1px solid var(--a3q-rule);
+  font-size:14.5px; line-height:1.55; color:var(--a3q-text-secondary); }
+.fig-note a { color:var(--a3q-orange-deep); font-weight:600; }
+
+/* state: icon and label carry the meaning, never colour alone */
+.ico { width:17px; height:19px; flex:none; }
+.ico.ok { color:var(--a3q-orange); }
+.ico.at-risk { color:#8A8A8A; }
+
+.steps { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.step { border:1px solid var(--a3q-rule); padding:16px; background:var(--a3q-graphite); }
+.step-num { font-family:var(--a3q-font-mono); font-size:13px; font-weight:500;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--a3q-text-secondary); }
+.step-name { font-size:17px; font-weight:700; margin:3px 0 6px; }
+.step-desc { font-size:15.5px; line-height:1.5; color:var(--a3q-text-secondary); margin:0 0 14px; }
+.state { display:flex; gap:10px; align-items:flex-start; padding:11px 12px; margin-top:8px;
+  border:1px solid var(--a3q-rule); }
+.state.ok { border-left:3px solid var(--a3q-orange); }
+.state.at-risk { border-left:3px dashed #8A8A8A; }
+.state .ico { margin-top:2px; }
+.state-label { font-size:14px; font-weight:700; line-height:1.35; }
+.state-note { font-size:14px; line-height:1.45; color:var(--a3q-text-secondary); margin-top:2px; }
+
+.hybrid { display:grid; grid-template-columns:1fr auto 1fr auto 1.25fr; gap:12px; align-items:stretch; }
+.lockcard { border:1px solid var(--a3q-orange); padding:16px 14px; text-align:center;
+  background:var(--a3q-graphite); display:flex; flex-direction:column; justify-content:center; }
+.lockcard .ico { width:26px; height:30px; margin:0 auto 8px; }
+.lockcard b { display:block; font-size:15px; }
+.lockcard small { display:block; font-size:12.5px; color:var(--a3q-text-secondary);
+  line-height:1.4; margin-top:4px; }
+.op { align-self:center; font-family:var(--a3q-font-mono); font-size:22px;
+  font-weight:600; color:var(--a3q-text-secondary); }
+.result { border-left:3px solid var(--a3q-orange); background:var(--a3q-graphite);
+  padding:16px; font-size:15.5px; line-height:1.5; color:var(--a3q-text-secondary);
+  display:flex; flex-direction:column; justify-content:center; }
+.result b { display:block; font-size:16px; color:var(--a3q-white); margin-bottom:4px; }
+
+.hub { display:grid; grid-template-columns:0.9fr 44px 1fr 44px 1.5fr; gap:8px; align-items:center; }
+.node { border:1px solid var(--a3q-rule); padding:15px 12px; text-align:center;
+  font-size:14.5px; font-weight:700; background:var(--a3q-graphite); }
+.node small { display:block; font-weight:400; font-size:12.5px;
+  color:var(--a3q-text-secondary); margin-top:3px; }
+.node.core { border-color:var(--a3q-orange); }
+.hoplink { position:relative; height:2px; background:var(--a3q-orange); }
+.hoplink::after { content:""; position:absolute; right:-1px; top:-4px;
+  border-left:7px solid var(--a3q-orange); border-top:5px solid transparent;
+  border-bottom:5px solid transparent; }
+.chips { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+.chip { display:flex; gap:8px; align-items:center; font-size:13px; font-weight:600;
+  border:1px solid var(--a3q-rule); border-left:2px solid var(--a3q-orange);
+  padding:8px 10px; background:var(--a3q-graphite); }
+.vault { margin-top:14px; display:flex; gap:10px; align-items:flex-start; font-size:14px;
+  line-height:1.5; padding:12px; border:1px dashed var(--a3q-rule); color:var(--a3q-text-secondary); }
+.vault b { color:var(--a3q-white); }
+
+/* timelines */
+.tl-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.tl-svg { width:100%; min-width:620px; height:auto; display:block; overflow:visible; }
+.swipe-hint { display:none; font-family:var(--a3q-font-mono); font-size:13px;
+  color:var(--a3q-text-secondary); margin-bottom:8px; }
+.tl-hit { cursor:pointer; }
+.tl-hit:focus-visible { outline:3px solid var(--a3q-orange); outline-offset:2px; }
+.legend { display:flex; gap:20px; flex-wrap:wrap; font-size:13px;
+  color:var(--a3q-text-secondary); margin-bottom:14px; }
+.legend span { display:inline-flex; align-items:center; gap:7px; }
+
+/* The milestone detail is written out here as well as shown on the chart,
+   so it is in the page for search engines, AI crawlers, screen readers and
+   anyone who never hovers. The chart is the quick read; this is the record. */
+.tl-detail { list-style:none; margin:20px 0 0; padding:18px 0 0;
+  border-top:1px solid var(--a3q-rule); display:grid; gap:14px; }
+.tl-detail li { display:grid; grid-template-columns:116px 1fr; gap:4px 16px; }
+.tl-detail .d { font-family:var(--a3q-font-mono); font-size:12.5px;
+  color:var(--a3q-orange); letter-spacing:.06em; padding-top:2px; }
+.tl-detail .l { font-size:15px; font-weight:700; line-height:1.35; }
+.tl-detail .x { grid-column:2; font-size:15px; line-height:1.55;
+  color:var(--a3q-text-secondary); }
+.tl-detail li.ours .l { color:var(--a3q-orange); }
+
+/* vendor questions */
+.qs { display:grid; gap:12px; margin:8px 0 26px; max-width:42rem; }
+.q { display:grid; grid-template-columns:34px 1fr; gap:14px; background:var(--a3q-raised);
+  border:1px solid var(--a3q-rule); padding:16px 18px; }
+.q-n { font-family:var(--a3q-font-mono); font-size:20px; font-weight:600;
+  color:var(--a3q-orange); line-height:1.2; }
+.q-ask { font-size:16.5px; font-weight:700; line-height:1.4; margin:0 0 6px; }
+.q-hear { font-size:15.5px; line-height:1.55; color:var(--a3q-text-secondary); margin:0; }
+
+/* closing box */
+.closebox { max-width:42rem; margin:clamp(40px,5vw,58px) 0 0;
+  background:var(--a3q-raised); border:1px solid var(--a3q-rule);
+  border-left:3px solid var(--a3q-orange); padding:clamp(24px,3vw,32px); }
+.closebox .eyebrow { margin-bottom:10px; }
+.closebox p { font-size:clamp(18px,1.5vw,21px); line-height:1.5; margin:0 0 20px; }
+.btn { display:inline-flex; align-items:center; min-height:48px; padding:0 24px;
+  background:var(--a3q-orange); color:var(--a3q-graphite); font-size:16px;
+  font-weight:700; text-decoration:none; border:2px solid var(--a3q-orange); }
+.btn:hover, .btn:focus-visible { background:transparent; color:var(--a3q-orange); }
+
+/* glossary and sources: open by default, never behind a click, so the
+   words are in the page for crawlers and for anyone reading on a phone */
+.endmatter { max-width:42rem; margin:clamp(44px,5.4vw,62px) 0 0;
+  padding-top:24px; border-top:1px solid var(--a3q-rule); }
+.endmatter h2 { font-size:19px; font-weight:700; letter-spacing:-0.3px;
+  margin:0 0 16px; padding:0; border:0; }
+.endmatter + .endmatter { margin-top:clamp(30px,3.6vw,40px); }
+.gloss { display:grid; grid-template-columns:200px 1fr; gap:10px 20px; margin:0; }
+.gloss dt { font-weight:700; font-size:15px; }
+.gloss dd { margin:0; font-size:15px; line-height:1.55; color:var(--a3q-text-secondary); }
+.srcs { font-size:15.5px; line-height:1.65; color:var(--a3q-text-secondary); }
+.srcs a { color:var(--a3q-orange-deep); font-weight:600; }
+.srcs code { font-family:var(--a3q-font-mono); font-size:13px; color:var(--a3q-white); }
+
+@media (max-width:760px) {
+  .steps { grid-template-columns:1fr; }
+  .hybrid { grid-template-columns:1fr; }
+  .op { text-align:center; }
+  .hub { grid-template-columns:1fr; }
+  .hoplink { width:2px; height:26px; margin:0 auto; }
+  .hoplink::after { right:-4px; top:auto; bottom:-1px;
+    border-left:5px solid transparent; border-right:5px solid transparent;
+    border-top:7px solid var(--a3q-orange); border-bottom:none; }
+  .chips { grid-template-columns:1fr; }
+  .gloss { grid-template-columns:1fr; gap:4px; }
+  .gloss dd { margin-bottom:12px; }
+  .tl-detail li { grid-template-columns:1fr; }
+  .tl-detail .x { grid-column:1; }
+  .swipe-hint { display:block; }
+  .q { grid-template-columns:28px 1fr; gap:10px; padding:14px; }
+}
+
+/* The tooltip is a convenience on top of the written-out milestone list,
+   never the only place the words exist. */
+#policy-fig { position:relative; }
+.tooltip { position:absolute; pointer-events:none; background:var(--a3q-white);
+  color:var(--a3q-graphite); font-size:13.5px; line-height:1.45; padding:11px 13px;
+  max-width:280px; opacity:0; transition:opacity 120ms; z-index:5;
+  box-shadow:0 6px 24px rgba(0,0,0,.45); }
+.tooltip b { display:block; font-size:14px; margin-bottom:3px; }
+@media (prefers-reduced-motion:reduce) { .tooltip { transition:none; } }
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5SG8HF32"
+height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-lock" viewBox="0 0 16 18"><path d="M4.5 8V5.5a3.5 3.5 0 0 1 7 0V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="1.5" y="8" width="13" height="9" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-open" viewBox="0 0 16 18"><path d="M4.5 8V5.5a3.5 3.5 0 0 1 6.6-1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="1.5" y="8" width="13" height="9" rx="2" fill="currentColor"/></symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <a class="home" href="/" aria-label="A3Q home"><svg class="logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2597.76 847.8"><g fill="#FFFFFF" transform="translate(-11,757.8) scale(1,-1)"><path d="M11 0 263 745H469L721 0H552L502 152H229L179 0ZM272 287H459L345 639H387Z" transform="translate(0,0) scale(1.0)"/><path d="M292 -12Q230 -12 174.0 11.5Q118 35 79.0 78.0Q40 121 27 179L164 225Q181 177 214.0 152.5Q247 128 292 128Q329 128 355.5 142.0Q382 156 397.0 181.5Q412 207 412 241Q412 275 397.5 299.5Q383 324 356.5 337.5Q330 351 292 351Q270 351 248.0 346.0Q226 341 208 332L172 407L363 615H72V745H537V625L341 402L346 465Q413 465 462.5 437.5Q512 410 539.5 361.0Q567 312 567 247Q567 173 531.0 114.0Q495 55 433.0 21.5Q371 -12 292 -12Z" transform="translate(710,0) scale(1.0)"/><path d="M439 -12Q355 -12 283.0 17.0Q211 46 157.5 98.5Q104 151 74.0 221.0Q44 291 44 373Q44 455 73.5 525.0Q103 595 156.5 647.0Q210 699 282.0 728.0Q354 757 439 757Q524 757 596.0 728.0Q668 699 721.5 647.0Q775 595 804.5 525.0Q834 455 834 373Q834 291 804.0 221.0Q774 151 720.5 98.5Q667 46 595.0 17.0Q523 -12 439 -12ZM439 128Q490 128 533.5 146.0Q577 164 610.0 196.5Q643 229 661.0 274.0Q679 319 679 373Q679 427 661.0 471.5Q643 516 610.0 549.0Q577 582 533.5 599.5Q490 617 439 617Q388 617 344.5 599.5Q301 582 268.0 549.0Q235 516 217.0 471.5Q199 427 199 373Q199 319 217.0 274.0Q235 229 268.0 196.5Q301 164 344.5 146.0Q388 128 439 128ZM597 -90 375 298H535L760 -90Z" transform="translate(1300,0) scale(1.0)"/><path d="M189 298V641H82V745H415V641H310V298ZM443 298V745H562L730 536H675L835 745H954V298H834V619L885 609L708 397H690L522 609L564 619V298Z" transform="translate(2189,430) scale(0.44)"/></g></svg></a>
+    <nav aria-label="Primary">
+        <ul>
+          <li><a href="/#why">Why we exist</a></li>
+          <li><a href="/#companies">The companies</a></li>
+          <li><a class="here" href="/technology/" aria-current="true">Technology</a></li>
+          <li><a href="/#how">How we work</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    <a class="hlink phone-only" href="/">Back to a3quumsolutions.com</a>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap art">
+
+  <div class="art-head">
+    <p class="eyebrow">A3Q &middot; Security &middot; Plain-English Explainer</p>
+    <h1>Recorded Today, Read Tomorrow: Why We Moved to Quantum-Resistant Encryption</h1>
+    <p class="dek">All good software today encrypts your data in two places: while it sits in storage (encryption at rest) and as it travels across the internet (encryption on the wire). Strong modern encryption at rest holds up well. The urgent danger is on the wire: with the rise of AI and quantum computing, an attacker can record encrypted traffic today and may be able to open it later. A3Q has already moved the platform it builds to the federal quantum-resistant standard.</p>
+    <p class="art-byline"><span>By <b>Adil Patel</b>, CTO at A3Q</span> <span>December 2026</span> <span>6 min read</span></p>
+  </div>
+
+  <div class="prose">
+    <div class="opening">
+      <p>Picture October 2034. Your candidate is running for Congress and leading by four points. Then a reporter calls to ask about a candid strategy memo your team sent back in 2026, the one you never shared outside the campaign. Nobody leaked it. Someone quietly recorded the traffic as it crossed the internet eight years ago, waited for the technology to catch up, and has now unlocked it.</p>
+    </div>
+    <p class="turn">That vulnerability sits behind almost every website, app, and campaign tool still running standard encryption. Your campaign doesn&rsquo;t have to be exposed to it.</p>
+
+    <p>Every time you send an email, check a bank balance, or log into a campaign tool, your data crosses the internet inside a locked box (this is encryption on the wire). Anyone watching the network can see the box go by, but nobody can open it without the key.</p>
+    <p>That bargain has held for roughly 30 years. Quantum computers are expected to break it, and a patient adversary doesn&rsquo;t have to wait for one to be built. They can scoop up encrypted boxes now and try to open them later.</p>
+    <p>Here is how the risk actually works, why Washington and nine of the world&rsquo;s largest tech companies just urged organizations to move faster, and what we have already done for every campaign on the platform we build.</p>
+
+    <h2 id="basics"><span class="sec-num">01</span>Encryption in 30 seconds</h2>
+    <p>Every secure web connection comes down to two steps:</p>
+    <ol>
+      <li><strong>Agreeing on a key.</strong> Before sending a single word of your data, your browser and the server settle on a shared secret key right out in the open. Eavesdroppers can watch the whole exchange and still come up empty, because reversing it requires solving math problems that would take today&rsquo;s computers an impractical amount of time.</li>
+      <li><strong>Locking the box.</strong> Once both sides hold that key, everything you send is scrambled with it. That lock is fast, battle-tested, and extraordinarily hard to force open.</li>
+    </ol>
+    <p>Step two is in good shape. Step one is where the trouble starts.</p>
+  </div>
+
+  <div class="fig-wrap">
+    <figure class="fig">
+      <p class="fig-num">Figure 1</p>
+      <p class="fig-title">A secure connection has two parts. Only the first is vulnerable to quantum computers.</p>
+      <p class="fig-sub">The box lock holds up. Upgrading encryption means replacing how the key is agreed.</p>
+      <div class="steps">
+        <div class="step">
+          <p class="step-num">Step 1</p>
+          <p class="step-name">Agreeing on a key</p>
+          <p class="step-desc">Your browser and the server establish a secret key across a public network.</p>
+          <div class="state at-risk">
+            <svg class="ico at-risk" aria-hidden="true"><use href="#i-open"/></svg>
+            <div><p class="state-label">Standard approach: classical math alone</p><p class="state-note">A capable quantum computer can reverse a recorded handshake and reconstruct the key.</p></div>
+          </div>
+          <div class="state ok">
+            <svg class="ico ok" aria-hidden="true"><use href="#i-lock"/></svg>
+            <div><p class="state-label">What our platform uses: hybrid with NIST&rsquo;s ML&#8209;KEM</p><p class="state-note">Pairs proven classical math with a quantum-resistant standard.</p></div>
+          </div>
+        </div>
+        <div class="step">
+          <p class="step-num">Step 2</p>
+          <p class="step-name">Locking the box</p>
+          <p class="step-desc">All traffic is scrambled using that shared key.</p>
+          <div class="state ok">
+            <svg class="ico ok" aria-hidden="true"><use href="#i-lock"/></svg>
+            <div><p class="state-label">Already quantum-resilient</p><p class="state-note">Today&rsquo;s strong encryption keeps a wide safety margin even against quantum attacks.</p></div>
+          </div>
+        </div>
+      </div>
+    </figure>
+  </div>
+
+  <div class="prose">
+    <h2 id="breaks"><span class="sec-num">02</span>What a quantum computer actually breaks</h2>
+    <p>A quantum computer isn&rsquo;t just a faster server. It operates on different physics, and for a narrow set of math problems it unlocks shortcuts no conventional machine can match.</p>
+    <p>Unfortunately, the math behind standard key agreement sits squarely on that list. Given a big enough quantum computer, an attacker can feed in a recorded connection from years earlier, work backward to recover the secret key, and read everything that passed through it.</p>
+    <p>The lock on the box itself is a different story. Quantum computers offer a much smaller advantage against symmetric encryption, and the strong versions already deployed across the web stay well out of reach. Fixing the problem doesn&rsquo;t require rebuilding the internet from scratch, just replacing the handshake at the start of each connection.</p>
+
+    <h2 id="threat"><span class="sec-num">03</span>The real threat: harvest now, decrypt later</h2>
+    <p>Nobody has a quantum computer large enough to crack live web traffic yet, and no one can put a firm date on when one will arrive.</p>
+    <p>That makes the risk easy to shrug off until you consider how cheap storage is. An attacker doesn&rsquo;t need to read your data today. They only need to <strong>record encrypted traffic now, file it away, and decrypt it once the hardware exists.</strong> Security engineers call this &ldquo;harvest now, decrypt later.&rdquo;</p>
+  </div>
+
+  <div class="fig-wrap">
+    <figure class="fig">
+      <p class="fig-num">Figure 2</p>
+      <p class="fig-title">A recording made in 2026 could sit in storage until someone is able to open it</p>
+      <p class="fig-sub">Two identical connections captured today. Whether the contents stay private depends on how the key was agreed.</p>
+      <p class="legend">
+        <span><svg class="ico at-risk" aria-hidden="true"><use href="#i-open"/></svg>Opened</span>
+        <span><svg class="ico ok" aria-hidden="true"><use href="#i-lock"/></svg>Still locked</span>
+      </p>
+      <p class="swipe-hint">Swipe to see the full timeline &rarr;</p>
+      <div class="tl-scroll"><svg class="tl-svg" viewBox="0 0 780 236" role="img" aria-label="Timeline from 2026 to 2038. A connection recorded in 2026 using standard key agreement, classical math alone, is opened in October 2034 and the memo is exposed. The same connection made with hybrid key agreement is still locked and unreadable. The arrival date of a capable quantum computer is unknown.">
+        <defs>
+          <linearGradient id="band" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#C9C9C9" stop-opacity="0"/>
+            <stop offset="0.4" stop-color="#C9C9C9" stop-opacity="0.07"/>
+            <stop offset="1" stop-color="#C9C9C9" stop-opacity="0.14"/>
+          </linearGradient>
+        </defs>
+        <rect x="300" y="16" width="450" height="166" fill="url(#band)"/>
+        <text x="744" y="34" text-anchor="end" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="10.5" fill="#C9C9C9" letter-spacing="0.06em">CAPABLE QUANTUM COMPUTER: ARRIVAL DATE UNKNOWN</text>
+
+        <text x="158" y="78" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Standard key agreement</text>
+        <text x="158" y="94" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#C9C9C9">classical math alone</text>
+        <line x1="170" y1="82" x2="492" y2="82" stroke="#8A8A8A" stroke-width="2" stroke-dasharray="5 5"/>
+        <circle cx="170" cy="82" r="5" fill="#FFFFFF"/>
+        <text x="180" y="70" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#C9C9C9">Recorded</text>
+        <use href="#i-open" x="496" y="72" width="17" height="19" style="color:#8A8A8A"/>
+        <text x="521" y="80" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">Opened, October 2034</text>
+        <text x="521" y="96" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#C9C9C9">The memo is exposed.</text>
+
+        <text x="158" y="148" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Hybrid key agreement</text>
+        <text x="158" y="164" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#C9C9C9">what our platform uses now</text>
+        <line x1="170" y1="152" x2="486" y2="152" stroke="#FF5A1F" stroke-width="2" stroke-dasharray="5 5"/>
+        <line x1="628" y1="152" x2="722" y2="152" stroke="#FF5A1F" stroke-width="2" stroke-dasharray="5 5"/>
+        <circle cx="170" cy="152" r="5" fill="#FFFFFF"/>
+        <text x="180" y="140" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#C9C9C9">Recorded</text>
+        <use href="#i-lock" x="496" y="142" width="17" height="19" style="color:#FF5A1F"/>
+        <text x="521" y="150" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">Still locked</text>
+        <text x="521" y="166" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#C9C9C9">Unreadable.</text>
+        <use href="#i-lock" x="726" y="142" width="17" height="19" style="color:#FF5A1F"/>
+
+        <line x1="170" y1="200" x2="750" y2="200" stroke="#2A2A2A" stroke-width="1"/>
+        <g font-family="IBM Plex Mono, ui-monospace, monospace" font-size="10.5" fill="#C9C9C9" text-anchor="middle">
+          <line x1="170" y1="196" x2="170" y2="204" stroke="#2A2A2A"/><text x="170" y="218">2026</text><text x="170" y="231" font-size="9.5">ELECTION</text>
+          <line x1="336" y1="196" x2="336" y2="204" stroke="#2A2A2A"/><text x="336" y="218">2030</text><text x="336" y="231" font-size="9.5">ELECTION</text>
+          <line x1="502" y1="196" x2="502" y2="204" stroke="#2A2A2A"/><text x="502" y="218">2034</text><text x="502" y="231" font-size="9.5">ELECTION</text>
+          <line x1="667" y1="196" x2="667" y2="204" stroke="#2A2A2A"/><text x="667" y="218">2038</text><text x="667" y="231" font-size="9.5">ELECTION</text>
+        </g>
+      </svg></div>
+      <figcaption class="fig-note">Illustration. Nobody knows when a capable quantum computer will arrive; the shaded band is not a forecast. No encryption can be guaranteed forever.</figcaption>
+    </figure>
+  </div>
+
+  <div class="prose">
+    <p>Your data doesn&rsquo;t need to stay secret forever to be worth stealing. It only needs to matter when the lock gives way. On a campaign, plenty of what crosses the wire has a long shelf life:</p>
+    <ul>
+      <li><strong>Donor relationships.</strong> Who gave, who is warm, who asked you to call back after the primary, and what actually motivates them.</li>
+      <li><strong>Financial records.</strong> Account details and transaction histories moving between your bank and your finance or compliance tools.</li>
+      <li><strong>Campaign strategy.</strong> Internal emails, polling, call notes, targeting lists, and opposition memos.</li>
+    </ul>
+    <p>Contribution totals end up in public filings anyway. The notes, strategy, and conversations behind them don&rsquo;t, and a candidate running for local or state office in 2026 may well be on the ballot again in 2030, 2034, and beyond.</p>
+
+    <h2 id="clock"><span class="sec-num">04</span>Why the clock just sped up</h2>
+    <p>This is no longer a theoretical debate among cryptographers. In August 2024, the National Institute of Standards and Technology (NIST), the federal agency that sets U.S. encryption standards, published its first official quantum-resistant algorithms. The main standard for key agreement is called <strong>ML-KEM</strong>.</p>
+    <p>Two years later, the deadlines got real. In June 2026, the White House budget office directed federal agencies to move their most important systems to quantum-resistant key agreement by the end of 2030. In October 2026, NIST finalized its phase-out schedule: the math behind today&rsquo;s key agreement and digital signatures is deprecated after 2030 and disallowed under NIST standards after 2035.</p>
+    <p>Then, in December 2026, the pace shifted again. The National Security Agency urged national security systems to accelerate their transition immediately. That same day, major technology companies issued a rare joint statement backing the government&rsquo;s guidance and pressing organizations to move sooner. Nine are now listed on it: Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle. Alongside future quantum hardware, advances in AI-assisted math research are now another reason not to linger on decades-old public-key math.</p>
+  </div>
+
+  <div class="fig-wrap">
+    <figure class="fig" id="policy-fig">
+      <p class="fig-num">Figure 3</p>
+      <p class="fig-title">Washington and big tech moved the timeline up. We&rsquo;ve already made the change.</p>
+      <p class="fig-sub">Hover or tap any milestone for details. Every milestone is also written out below the chart.</p>
+      <p class="swipe-hint">Swipe to see the full timeline &rarr;</p>
+      <div class="tl-scroll"><svg class="tl-svg" id="policy-svg" viewBox="0 0 780 250" role="img" aria-label="Policy timeline. August 2024, NIST publishes ML-KEM. June 2026, the White House sets a federal deadline. October 2026, NIST finalizes its phase-out plan. December 2026, the NSA and nine technology companies urge acceleration, and A3Q moves. End of 2030, the federal deadline and the start of NIST's phase-out. After 2035, the old math is no longer allowed. Each milestone is written out in the list that follows."></svg></div>
+      <div class="tooltip" id="policy-tip" role="status" aria-live="polite"></div>
+
+      <ul class="tl-detail">
+        <li><span class="d">Aug 2024</span><span class="l">NIST publishes ML-KEM</span><span class="x">NIST releases FIPS 203, the first official U.S. standard for quantum-resistant key agreement.</span></li>
+        <li><span class="d">Jun 2026</span><span class="l">White House sets deadline</span><span class="x">OMB Memorandum M-26-15 directs federal agencies to plan and execute their move to quantum-resistant cryptography.</span></li>
+        <li><span class="d">Oct 2026</span><span class="l">NIST finalizes phase-out plan</span><span class="x">NIST IR 8547 sets the schedule for deprecating and disallowing classical key agreement and signatures.</span></li>
+        <li><span class="d">Dec 2026</span><span class="l">NSA &amp; 9 tech leaders urge acceleration</span><span class="x">NSA Advisory PP-26-4956 urges national security systems to accelerate immediately, backed by a joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle.</span></li>
+        <li class="ours"><span class="d">Dec 2026</span><span class="l">A3Q moves</span><span class="x">Browser connections to our platform and outbound connections from our servers to key third-party services negotiate hybrid, quantum-resistant key agreement.</span></li>
+        <li><span class="d">End of 2030</span><span class="l">Federal deadline; NIST phase-out begins</span><span class="x">Federal high-impact systems must use quantum-resistant key agreement by December 31, 2030. After 2030, NIST deprecates classical key agreement.</span></li>
+        <li><span class="d">After 2035</span><span class="l">Old math no longer allowed</span><span class="x">Under NIST&rsquo;s schedule, classical public-key math is disallowed after 2035.</span></li>
+      </ul>
+
+      <figcaption class="fig-note">Sources: NIST FIPS 203 (Aug 2024); OMB M-26-15 (Jun 2026); NIST IR 8547 (Oct 2026); NSA Advisory PP-26-4956 and 9-company joint statement (Dec 2026).</figcaption>
+    </figure>
+  </div>
+
+  <div class="prose">
+    <p>Let&rsquo;s keep perspective. Today&rsquo;s encryption has not been broken, and federal deadlines don&rsquo;t legally bind political campaigns. More importantly, phishing emails, reused passwords, and sloppy access controls remain the far bigger day-to-day danger for any campaign. Better encryption will never save a team from a stolen login.</p>
+    <p>Even so, waiting makes no sense. Modern engineering teams can deploy NIST&rsquo;s standard today with zero friction for the people using the software. Traffic recorded today could stay exposed for years. Whether you are running for city council or statewide office, your campaign shouldn&rsquo;t have to wait until 2030 for protection that works right now.</p>
+
+    <h2 id="what-we-did"><span class="sec-num">05</span>What we did</h2>
+    <p>We didn&rsquo;t wait for a mandate. Upgrading key agreement is practical today, so we rolled NIST&rsquo;s quantum-resistant standard out for every campaign on the platform.</p>
+    <p><strong>Your browser connection is quantum-resistant.</strong> When you sign in from an up-to-date browser, your connection negotiates a <em>hybrid</em> key agreement that pairs today&rsquo;s proven classical method with NIST&rsquo;s ML-KEM. Because the two algorithms rest on completely different math, weakening one, whether through a future quantum computer or a classical math breakthrough, isn&rsquo;t enough. An attacker has to break both to open your traffic.</p>
+  </div>
+
+  <div class="fig-wrap">
+    <figure class="fig">
+      <p class="fig-num">Figure 4</p>
+      <p class="fig-title">Hybrid encryption puts two independent locks on the same key</p>
+      <div class="hybrid">
+        <div class="lockcard">
+          <svg class="ico ok" aria-hidden="true"><use href="#i-lock"/></svg>
+          <b>Proven classical math</b>
+          <small>Decades of real-world scrutiny</small>
+        </div>
+        <div class="op" aria-hidden="true">+</div>
+        <div class="lockcard">
+          <svg class="ico ok" aria-hidden="true"><use href="#i-lock"/></svg>
+          <b>NIST&rsquo;s ML-KEM</b>
+          <small>Built on a separate math problem</small>
+        </div>
+        <div class="op" aria-hidden="true">=</div>
+        <div class="result">
+          <b>Both have to fail.</b>
+          Cracking classical math alone, via quantum hardware or new research, still leaves the traffic sealed.
+        </div>
+      </div>
+    </figure>
+  </div>
+
+  <div class="prose">
+    <p><strong>We carried that protection past our front door.</strong> Many cloud platforms turn on hybrid encryption for incoming browser traffic automatically while leaving server-to-server traffic on the old standard. Your campaign&rsquo;s data doesn&rsquo;t stop at our login page, so neither did we. We upgraded our servers so their outbound connections to the AI models behind our assistant, cloud storage, texting, email delivery, and mapping services negotiate the same hybrid protection.</p>
+  </div>
+
+  <div class="fig-wrap">
+    <figure class="fig">
+      <p class="fig-num">Figure 5</p>
+      <p class="fig-title">Protected from your browser through key services behind your campaign</p>
+      <p class="fig-sub">Every hop shown negotiates hybrid, quantum-resistant key agreement.</p>
+      <div class="hub">
+        <div class="node">Your browser<small>Up-to-date browsers</small></div>
+        <div class="hoplink" aria-hidden="true"></div>
+        <div class="node core">The platform<small>Upgraded servers</small></div>
+        <div class="hoplink" aria-hidden="true"></div>
+        <div class="chips">
+          <div class="chip"><svg class="ico ok" aria-hidden="true"><use href="#i-lock"/></svg>AI assistant</div>
+          <div class="chip"><svg class="ico ok" aria-hidden="true"><use href="#i-lock"/></svg>Cloud storage</div>
+          <div class="chip"><svg class="ico ok" aria-hidden="true"><use href="#i-lock"/></svg>Text messaging</div>
+          <div class="chip"><svg class="ico ok" aria-hidden="true"><use href="#i-lock"/></svg>Email delivery</div>
+          <div class="chip"><svg class="ico ok" aria-hidden="true"><use href="#i-lock"/></svg>Maps</div>
+        </div>
+      </div>
+      <p class="vault">
+        <svg class="ico ok" aria-hidden="true"><use href="#i-lock"/></svg>
+        <span><b>Saved secrets</b> are protected with 256-bit symmetric encryption. <b>Passwords</b> are stored as one-way cryptographic hashes.</span>
+      </p>
+      <figcaption class="fig-note">Live connections measured by A3Q, December 2026.</figcaption>
+    </figure>
+  </div>
+
+  <div class="prose">
+    <p><strong>Data at rest already holds up.</strong> Saved credentials and secrets sit behind 256-bit symmetric encryption, which stays resilient against quantum attacks. Passwords are stored as one-way cryptographic hashes, never as recoverable text.</p>
+    <p><strong>We tested the connections instead of assuming.</strong> Flipping a setting isn&rsquo;t proof that it took effect. We tested live connections to our own endpoints and from our upgraded servers out to the external services they depend on, logging the exact key agreement each one negotiated. Then we ran our full automated test suite and spot-checked real campaign outputs (filing reports, cover sheets, and donation QR codes) to confirm the upgrade changed nothing about how the platform behaves.</p>
+
+    <h2 id="next"><span class="sec-num">06</span>What comes next</h2>
+    <p>We will keep auditing our connections on an ongoing basis, and as the remaining external services across the internet adopt ML-KEM, our servers will pick it up automatically. The next milestone is quantum-resistant digital signatures: the cryptographic certificates that prove a website really is who it claims to be. NIST has already published standards for those as well, and we will roll them out as soon as browsers and certificate authorities support them.</p>
+    <p>On your end, there is nothing to configure. Just keep your browser up to date.</p>
+
+    <h2 id="questions"><span class="sec-num">07</span>Three questions to ask any campaign vendor</h2>
+    <p>You don&rsquo;t need to follow cryptography to hold your software vendors to a higher bar. Next time you evaluate a tool that touches campaign data, ask three questions:</p>
+  </div>
+
+  <div class="qs">
+    <div class="q"><p class="q-n">1</p><div><p class="q-ask">&ldquo;How are you handling the basics, like login security and role-based access controls?&rdquo;</p><p class="q-hear">Start with the fundamentals. The strongest encryption in the world won&rsquo;t stop someone who steals a teammate&rsquo;s password.</p></div></div>
+    <div class="q"><p class="q-n">2</p><div><p class="q-ask">&ldquo;Past your website&rsquo;s front door, do your servers use hybrid ML-KEM when talking to the outside services they rely on?&rdquo;</p><p class="q-hear">Lots of cloud hosts enable browser-side protection by default. Backend connections between servers are where gaps hide.</p></div></div>
+    <div class="q"><p class="q-n">3</p><div><p class="q-ask">&ldquo;How did you verify it?&rdquo;</p><p class="q-hear">&ldquo;We tested the live connections and logged the handshake&rdquo; beats &ldquo;our cloud provider probably handles that.&rdquo;</p></div></div>
+  </div>
+
+  <div class="prose">
+    <h2 id="bottom-line"><span class="sec-num">08</span>The bottom line</h2>
+    <p>Political campaigns run on trust, relationships, and plans that stay sensitive across multiple election cycles. Protecting tomorrow&rsquo;s secrets means changing how keys are agreed today, before the threat lands rather than after a headline hits.</p>
+    <p class="closer">We already have.</p>
+    <p class="about-author">Adil Patel is the CTO of A3Q. A3Q builds software for markets that deserve better, then creates companies to bring it to market.</p>
+  </div>
+
+  <aside class="closebox">
+    <p class="eyebrow">About A3Q</p>
+    <p>We build the software. The companies we created bring it to campaigns.</p>
+    <a class="btn" href="/#companies">Meet the companies</a>
+  </aside>
+
+  <section class="endmatter" aria-labelledby="glossary-h">
+    <h2 id="glossary-h">Plain-English glossary</h2>
+    <dl class="gloss">
+      <dt>Encryption</dt><dd>Scrambling data so only someone holding the right key can read it.</dd>
+      <dt>Encryption on the wire</dt><dd>Protecting data while it travels across the internet between your browser and a server, or between servers. Also called encryption in transit.</dd>
+      <dt>Encryption at rest</dt><dd>Protecting data while it sits in storage, such as in a database or cloud file store.</dd>
+      <dt>Key agreement</dt><dd>How two computers establish a shared secret key across a public network. Also called key exchange.</dd>
+      <dt>Quantum computer</dt><dd>A computer built on quantum physics that can solve a few specific math problems, including those behind classical key agreement, far faster than any conventional machine.</dd>
+      <dt>Harvest now, decrypt later</dt><dd>Recording encrypted traffic today and storing it until a future quantum computer can break the key and read it.</dd>
+      <dt>ML-KEM</dt><dd>NIST&rsquo;s official quantum-resistant standard for key agreement, published in August 2024.</dd>
+      <dt>Hybrid</dt><dd>Combining classical and quantum-resistant methods on the same connection so an attacker has to break both.</dd>
+      <dt>NIST</dt><dd>The National Institute of Standards and Technology, the U.S. agency that sets federal encryption standards.</dd>
+    </dl>
+  </section>
+
+  <section class="endmatter" aria-labelledby="methods-h">
+    <h2 id="methods-h">How we measured and sources</h2>
+    <div class="srcs">
+      <p>In December 2026, we connected to our live endpoints and, from our upgraded servers, to the external services they depend on, logging the exact key agreement each connection negotiated. A hybrid connection reports <code>X25519MLKEM768</code>: classical X25519 paired with NIST&rsquo;s ML-KEM-768.</p>
+      <p>Sources: <a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard</a> (August 2024). <a href="https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf">OMB Memorandum M-26-15, Execution of the Migration to Post-Quantum Cryptography</a> (June 2026). <a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf">NIST IR 8547, Transition to Post-Quantum Cryptography Standards</a> (final, October 2026). <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">NSA Cybersecurity Advisory PP-26-4956, Immediate Actions to Push Toward Post-Quantum</a> (December 2, 2026). <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">Joint statement on transition to post-quantum cryptography</a> by Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle (December 2, 2026).</p>
+    </div>
+  </section>
+
+</div>
+</main>
+
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <svg class="logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2597.76 847.8"><g fill="#FFFFFF" transform="translate(-11,757.8) scale(1,-1)"><path d="M11 0 263 745H469L721 0H552L502 152H229L179 0ZM272 287H459L345 639H387Z" transform="translate(0,0) scale(1.0)"/><path d="M292 -12Q230 -12 174.0 11.5Q118 35 79.0 78.0Q40 121 27 179L164 225Q181 177 214.0 152.5Q247 128 292 128Q329 128 355.5 142.0Q382 156 397.0 181.5Q412 207 412 241Q412 275 397.5 299.5Q383 324 356.5 337.5Q330 351 292 351Q270 351 248.0 346.0Q226 341 208 332L172 407L363 615H72V745H537V625L341 402L346 465Q413 465 462.5 437.5Q512 410 539.5 361.0Q567 312 567 247Q567 173 531.0 114.0Q495 55 433.0 21.5Q371 -12 292 -12Z" transform="translate(710,0) scale(1.0)"/><path d="M439 -12Q355 -12 283.0 17.0Q211 46 157.5 98.5Q104 151 74.0 221.0Q44 291 44 373Q44 455 73.5 525.0Q103 595 156.5 647.0Q210 699 282.0 728.0Q354 757 439 757Q524 757 596.0 728.0Q668 699 721.5 647.0Q775 595 804.5 525.0Q834 455 834 373Q834 291 804.0 221.0Q774 151 720.5 98.5Q667 46 595.0 17.0Q523 -12 439 -12ZM439 128Q490 128 533.5 146.0Q577 164 610.0 196.5Q643 229 661.0 274.0Q679 319 679 373Q679 427 661.0 471.5Q643 516 610.0 549.0Q577 582 533.5 599.5Q490 617 439 617Q388 617 344.5 599.5Q301 582 268.0 549.0Q235 516 217.0 471.5Q199 427 199 373Q199 319 217.0 274.0Q235 229 268.0 196.5Q301 164 344.5 146.0Q388 128 439 128ZM597 -90 375 298H535L760 -90Z" transform="translate(1300,0) scale(1.0)"/><path d="M189 298V641H82V745H415V641H310V298ZM443 298V745H562L730 536H675L835 745H954V298H834V619L885 609L708 397H690L522 609L564 619V298Z" transform="translate(2189,430) scale(0.44)"/></g></svg>
+        <p class="foot-meta" style="margin-top:18px;max-width:34ch">Software for markets that deserve better and companies to deliver it to them.</p>
+      </div>
+      <ul class="foot-links">
+        <li><a href="/technology/">Technology</a></li>
+        <li><a href="/news/">News</a></li>
+        <li><a href="/campaign-data-separation/">Campaign Data Separation</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms of use</a></li>
+      </ul>
+    </div>
+    <hr class="foot-rule">
+    <p class="foot-meta">600 Beacon Pkwy W, Suite 440, Birmingham, AL 35209</p>
+    <p class="foot-meta">&copy; 2026 Aequum Solutions, Inc.</p>
+  </div>
+</footer>
+<script>
+/* Address assembled at runtime by design. Do not replace it with a literal
+   address; the readable fallback in the markup covers no-JavaScript. */
+(function(){
+  var P = ['tom','a3quumsolutions','com'];
+  var addr = P[0] + String.fromCharCode(64) + P[1] + '.' + P[2];
+  var mail = document.querySelectorAll('.a3qmail');
+  for (var m=0;m<mail.length;m++) {
+    /* data-label renders a word instead of the address; without it the
+       address itself is the link text, which is what a legal page needs. */
+    var label = mail[m].getAttribute('data-label') || addr;
+    mail[m].innerHTML = '<a href="mailto:' + addr + '">' + label + '</a>';
+  }
+})();
+</script>
+<script>
+/* Figure 3. The chart is drawn here rather than written out by hand so the
+   milestones stay in one list. Every milestone is also in the page as text,
+   under .tl-detail, so nothing depends on this script running, on hovering,
+   or on a pointer. The hit areas are focusable, so the chart is reachable
+   from the keyboard. */
+(function () {
+  var svg = document.getElementById('policy-svg');
+  var fig = document.getElementById('policy-fig');
+  var tip = document.getElementById('policy-tip');
+  if (!svg || !fig || !tip) return;
+
+  var ORANGE = '#FF5A1F', WHITE = '#FFFFFF', GREY = '#C9C9C9', RULE = '#2A2A2A';
+  var axisY = 126;
+  function x(yr) { return 36 + (yr - 2024) * (712 / 12); }
+
+  var events = [
+    { yr: 2024.62, side: 'up',   tier: 3, date: 'Aug 2024',
+      text: 'NIST publishes ML-KEM',
+      detail: 'NIST releases FIPS 203, the first official U.S. standard for quantum-resistant key agreement.' },
+    { yr: 2026.45, side: 'down', tier: 1, anchor: 'end', date: 'Jun 2026',
+      text: 'White House sets deadline',
+      detail: 'OMB Memorandum M-26-15 directs federal agencies to plan and execute their move to quantum-resistant cryptography.' },
+    { yr: 2026.78, side: 'up',   tier: 2, date: 'Oct 2026',
+      text: 'NIST finalizes phase-out plan',
+      detail: 'NIST IR 8547 sets the schedule for deprecating and disallowing classical key agreement and signatures.' },
+    { yr: 2026.96, side: 'up',   tier: 1, sharedDot: true, date: 'Dec 2026',
+      text: 'NSA & 9 tech leaders urge acceleration',
+      detail: 'NSA Advisory PP-26-4956 urges national security systems to accelerate immediately, backed by a joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle.' },
+    { yr: 2026.96, side: 'down', tier: 2, ours: true, date: 'Dec 2026',
+      text: 'A3Q moves',
+      detail: 'Browser connections to our platform and outbound connections from our servers to key third-party services negotiate hybrid, quantum-resistant key agreement.' },
+    { yr: 2031.0,  side: 'up',   tier: 2, date: 'End of 2030',
+      text: 'Federal deadline; NIST phase-out begins',
+      detail: 'Federal high-impact systems must use quantum-resistant key agreement by December 31, 2030. After 2030, NIST deprecates classical key agreement.' },
+    { yr: 2036.0,  side: 'down', tier: 1, anchor: 'end', date: 'After 2035',
+      text: 'Old math no longer allowed',
+      detail: "Under NIST's schedule, classical public-key math is disallowed after 2035." }
+  ];
+
+  var lineY = { up:   { 1: [82, 98, 104], 2: [46, 62, 68], 3: [12, 28, 34] },
+                down: { 1: [188, 204, 176], 2: [226, 242, 212] } };
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  var p = [];
+  p.push('<line x1="36" y1="' + axisY + '" x2="748" y2="' + axisY + '" stroke="' + RULE + '" stroke-width="1.5"/>');
+  [2024, 2026, 2028, 2030, 2032, 2034, 2036].forEach(function (yr) {
+    p.push('<text x="' + x(yr) + '" y="' + (axisY + 18) + '" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="10" fill="' + GREY + '">' + yr + '</text>');
+  });
+
+  var bx1 = x(2026.96), bx2 = x(2031.0), by = 158;
+  p.push('<path d="M' + bx1 + ' ' + (by - 5) + ' V' + by + ' H' + bx2 + ' V' + (by - 5) + '" fill="none" stroke="' + ORANGE + '" stroke-width="1.5"/>');
+  p.push('<text x="' + (bx2 + 8) + '" y="' + (by + 4) + '" text-anchor="start" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="' + WHITE + '">Four years before the federal deadline,</text>');
+  p.push('<text x="' + (bx2 + 8) + '" y="' + (by + 19) + '" text-anchor="start" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="' + GREY + '">which doesn&#8217;t apply to campaigns</text>');
+
+  events.forEach(function (e) {
+    var ex = x(e.yr), end = lineY[e.side][e.tier][2];
+    p.push('<line x1="' + ex + '" y1="' + axisY + '" x2="' + ex + '" y2="' + end + '" stroke="' + (e.ours ? ORANGE : RULE) + '" stroke-width="' + (e.ours ? 1.5 : 1) + '"/>');
+  });
+
+  events.forEach(function (e, i) {
+    var ex = x(e.yr), ys = lineY[e.side][e.tier], l1 = ys[0], l2 = ys[1];
+    var anchor = e.anchor || 'start';
+    var tx = anchor === 'end' ? ex - 7 : ex + 7;
+    if (!e.sharedDot) {
+      p.push('<circle cx="' + ex + '" cy="' + axisY + '" r="' + (e.ours ? 6 : 4.4) + '" fill="' + (e.ours ? ORANGE : WHITE) + '" stroke="#0D0D0D" stroke-width="1.5"/>');
+    }
+    p.push('<text x="' + tx + '" y="' + l1 + '" text-anchor="' + anchor + '" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="' + (e.ours ? ORANGE : WHITE) + '">' + esc(e.date) + '</text>');
+    p.push('<text x="' + tx + '" y="' + l2 + '" text-anchor="' + anchor + '" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="' + GREY + '">' + esc(e.text) + '</text>');
+
+    var hitTop = e.side === 'up' ? l1 - 15 : axisY + 2;
+    var hitBot = e.side === 'up' ? axisY - 2 : l2 + 9;
+    var hitW = Math.min(230, Math.max(95, e.text.length * 6.2 + 18));
+    var hitX = anchor === 'end' ? ex - hitW + 10 : ex - 10;
+    p.push('<rect class="tl-hit" data-i="' + i + '" x="' + hitX + '" y="' + hitTop + '" width="' + hitW + '" height="' + (hitBot - hitTop) + '" fill="transparent" tabindex="0" role="button" aria-label="' + esc(e.date + ': ' + e.text + '. ' + e.detail) + '"/>');
+  });
+
+  svg.innerHTML = p.join('');
+
+  function show(el) {
+    var e = events[+el.getAttribute('data-i')];
+    tip.innerHTML = '<b>' + esc(e.date) + ' &middot; ' + esc(e.text) + '</b>' + esc(e.detail);
+    var f = fig.getBoundingClientRect(), r = el.getBoundingClientRect();
+    var left = r.left - f.left + r.width / 2 + 12;
+    if (left + 292 > f.width) left = r.left - f.left - 292;
+    tip.style.left = Math.max(8, left) + 'px';
+    tip.style.top = (r.top - f.top + 12) + 'px';
+    tip.style.opacity = 1;
+  }
+  function hide() { tip.style.opacity = 0; }
+
+  var hits = svg.querySelectorAll('.tl-hit');
+  for (var i = 0; i < hits.length; i++) {
+    (function (el) {
+      el.addEventListener('mouseenter', function () { show(el); });
+      el.addEventListener('focus', function () { show(el); });
+      el.addEventListener('click', function () { show(el); });
+      el.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); show(el); }
+        if (ev.key === 'Escape') { hide(); el.blur(); }
+      });
+      el.addEventListener('mouseleave', hide);
+      el.addEventListener('blur', hide);
+    })(hits[i]);
+  }
+})();
+
+</script>
+</body>
+</html>

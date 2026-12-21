@@ -253,6 +253,18 @@ nav a:hover, nav a:focus-visible { color:var(--a3q-orange); }
 .part h3 { font-size:20px; font-weight:700; line-height:1.3; letter-spacing:-0.2px; margin:0 0 8px; }
 .part p { color:var(--a3q-text-secondary); }
 
+/* ---- technology block ---- */
+.techlinks { margin-top:30px; display:flex; flex-direction:column;
+  align-items:flex-start; gap:4px; }
+.techlinks a { display:inline-flex; align-items:center; min-height:44px;
+  text-decoration:none; width:max-content; max-width:100%; }
+.techlinks .t-main { font-size:19px; font-weight:700; color:var(--a3q-orange);
+  border-bottom:2px solid currentColor; }
+.techlinks .t-more { font-size:16px; font-weight:600;
+  color:var(--a3q-text-secondary); border-bottom:1px solid var(--a3q-rule-dark); }
+.techlinks .t-more:hover, .techlinks .t-more:focus-visible {
+  color:var(--a3q-white); border-bottom-color:var(--a3q-orange); }
+
 /* ---- closing invitation ---- */
 .invite { background:var(--a3q-orange); color:var(--a3q-graphite); }
 .invite .page-title { color:var(--a3q-white); max-width:16ch; }
@@ -376,6 +388,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
       <ul>
         <li><a href="#why">Why we exist</a></li>
         <li><a href="#companies">The companies</a></li>
+        <li><a href="/technology/">Technology</a></li>
         <li><a href="#how">How we work</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -488,6 +501,24 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     </div>
   </section>
 
+  <!-- ============================================================
+       TECHNOLOGY
+       Permanent block. To feature a different article, change the
+       heading, the paragraph and the first link's href and label.
+       The second link always points at the section itself.
+       ============================================================ -->
+  <section class="muted" id="technology">
+    <div class="wrap">
+      <p class="eyebrow" data-anim="l">Technology</p>
+      <h2 class="page-title measure" data-anim="l" style="--d:.08s">Campaign data stays sensitive long after Election Day.</h2>
+      <p class="body-large measure" data-anim="u" style="margin-top:22px;--d:.16s">Someone could record encrypted traffic now and try to open it years later. Our CTO explains the problem and what A3Q did about it.</p>
+      <p class="techlinks" data-anim="u" style="--d:.24s">
+        <a class="t-main" href="/technology/post-quantum-encryption/">Read Adil&rsquo;s article</a>
+        <a class="t-more" href="/technology/">Explore our technology</a>
+      </p>
+    </div>
+  </section>
+
   <section class="invite" id="contact">
     <div class="wrap">
       <h2 class="page-title" data-anim="u">Know a market like this?</h2>
@@ -506,6 +537,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
         <p class="foot-meta" style="margin-top:18px;max-width:34ch">Software for markets that deserve better and companies to deliver it to them.</p>
       </div>
       <ul class="foot-links">
+        <li><a href="/technology/">Technology</a></li>
         <li><a href="/news/">News</a></li>
         <li><a href="/campaign-data-separation/">Campaign Data Separation</a></li>
         <li><a href="/privacy/">Privacy</a></li>

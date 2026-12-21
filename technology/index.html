@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technology | A3Q</title>
+<meta name="description" content="The engineers behind A3Q on the problems they're solving, the decisions they make and what they learn along the way.">
+<script>
+/* Google Tag Manager. Container GTM-5SG8HF32. Emptying the string below
+   switches all tracking off: nothing loads and no cookies are set. The
+   noscript half after <body> carries the same ID and has to change with it. */
+(function(){
+  var GTM_ID = "GTM-5SG8HF32";
+  window.dataLayer = window.dataLayer || [];
+  if(!GTM_ID) return;
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  var s = document.createElement('script'); s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+  document.head.appendChild(s);
+})();
+</script>
+<link rel="canonical" href="https://a3quumsolutions.com/technology/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:title" content="Technology">
+<meta property="og:description" content="The engineers behind A3Q on the problems they're solving, the decisions they make and what they learn along the way.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://a3quumsolutions.com/technology/">
+<meta property="og:image" content="https://a3quumsolutions.com/assets/A3Q_technology_section_card_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A3Q Technology. What we build and why we build it that way.">
+<meta property="og:site_name" content="A3Q">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://a3quumsolutions.com/assets/A3Q_technology_section_card_1200x630.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDEwMDAiIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjEwMDAiPjxyZWN0IHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjEwMDAiIHJ4PSIwIiBmaWxsPSIjRkY1QTFGIi8+PGcgZmlsbD0iI0ZGRkZGRiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjA1LjIzLDgwMC4wMCkgc2NhbGUoMC44MDUzNywtMC44MDUzNykiPjxwYXRoIGQ9Ik0xMSAwIDI2MyA3NDVINDY5TDcyMSAwSDU1Mkw1MDIgMTUySDIyOUwxNzkgMFpNMjcyIDI4N0g0NTlMMzQ1IDYzOUgzODdaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDApIi8+PC9nPjwvc3ZnPg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://a3quumsolutions.com/technology/#page",
+      "name": "Technology",
+      "description": "The engineers behind A3Q on the problems they're solving, the decisions they make and what they learn along the way.",
+      "url": "https://a3quumsolutions.com/technology/",
+      "isPartOf": {
+        "@id": "https://a3quumsolutions.com/#website"
+      },
+      "publisher": {
+        "@id": "https://a3quumsolutions.com/#organization"
+      },
+      "hasPart": [
+        {
+          "@type": "TechArticle",
+          "@id": "https://a3quumsolutions.com/technology/post-quantum-encryption/#article",
+          "headline": "Recorded Today, Read Tomorrow: Why We Moved to Quantum-Resistant Encryption",
+          "url": "https://a3quumsolutions.com/technology/post-quantum-encryption/"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://a3quumsolutions.com/campaign-data-separation/",
+          "name": "Campaign data privacy and ownership",
+          "url": "https://a3quumsolutions.com/campaign-data-separation/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://a3quumsolutions.com/#organization",
+      "name": "Aequum Solutions, Inc.",
+      "alternateName": [
+        "A3Q",
+        "Aequum Solutions"
+      ],
+      "description": "We build software for markets that deserve better. Then we create companies to bring it to the people who need it.",
+      "url": "https://a3quumsolutions.com/",
+      "telephone": "+1-205-946-4100",
+      "sameAs": [
+        "https://www.linkedin.com/company/143888468/"
+      ],
+      "logo": "https://a3quumsolutions.com/apple-touch-icon.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "600 Beacon Pkwy W, Suite 440",
+        "addressLocality": "Birmingham",
+        "addressRegion": "AL",
+        "postalCode": "35209",
+        "addressCountry": "US"
+      }
+    }
+  ]
+}
+</script>
+<style>
+/* ============================================================
+   A3Q legal pages. Tokens are the same block as index.html;
+   source of truth is 07_Design_System_A3Q.
+   ============================================================ */
+:root {
+  --a3q-orange:#FF5A1F; --a3q-graphite:#0D0D0D; --a3q-white:#FFFFFF;
+  /* One orange on a dark ground: Orange Deep fails at 3.83:1 on graphite. */
+  --a3q-orange-deep:#FF5A1F;
+  --a3q-light-gray:#F2F2F2; --a3q-raised:#161616;
+  --a3q-text-secondary:#C9C9C9; --a3q-text-secondary-dark:#C9C9C9;
+  --a3q-rule:#2A2A2A; --a3q-rule-dark:#2A2A2A;
+  --a3q-font:'Plus Jakarta Sans','Trebuchet MS',system-ui,sans-serif;
+  --a3q-font-mono:'IBM Plex Mono',ui-monospace,'Courier New',monospace;
+  --gutter:clamp(20px,5vw,72px);
+}
+*,*::before,*::after { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body {
+  margin:0; background:var(--a3q-graphite); color:var(--a3q-white);
+  font-family:var(--a3q-font); font-size:16px; line-height:1.65; font-weight:400;
+  -webkit-font-smoothing:antialiased; overflow-x:clip;
+}
+img,svg { max-width:100%; }
+.wrap { max-width:1240px; margin:0 auto; padding-left:var(--gutter); padding-right:var(--gutter); }
+
+/* ---- header: reduced, no section nav, because there are no sections here ---- */
+header { position:sticky; top:0; z-index:20; background:var(--a3q-graphite);
+  border-bottom:1px solid var(--a3q-rule); }
+.bar { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:76px; }
+.logo { height:26px; width:auto; display:block; }
+a.home { display:inline-flex; align-items:center; min-height:44px; }
+.hlink { display:inline-flex; align-items:center; min-height:44px;
+  font-size:16px; font-weight:600; color:var(--a3q-white); text-decoration:none; }
+.hlink:hover, .hlink:focus-visible { color:var(--a3q-orange); }
+
+/* ---- document ---- */
+main { padding:clamp(48px,7vw,86px) 0 clamp(64px,9vw,104px); }
+.doc { max-width:70ch; }
+h1 { font-size:clamp(32px,5vw,46px); font-weight:800; line-height:1.06;
+  letter-spacing:-1.4px; margin:0 0 14px; }
+.updated { font-size:14px; color:var(--a3q-text-secondary); margin:0 0 14px; }
+.crumb { font-size:14px; color:var(--a3q-text-secondary); margin:0 0 40px;
+  padding-bottom:16px; border-bottom:1px solid var(--a3q-rule); }
+.crumb a { display:inline-block; padding:4px 0; color:var(--a3q-orange-deep);
+  font-weight:600; text-decoration:none; }
+.crumb a:hover, .crumb a:focus-visible { text-decoration:underline; }
+.lede { font-size:19px; line-height:1.58; margin:0 0 1.2em; }
+main h2 { font-size:21px; font-weight:700; line-height:1.24; letter-spacing:-0.4px;
+  margin:44px 0 12px; }
+main p { font-size:clamp(19px,1.45vw,21px); line-height:1.62; margin:0 0 16px; }
+main ul { margin:0 0 18px; padding-left:22px; }
+main li { font-size:clamp(19px,1.45vw,21px); line-height:1.62; margin-bottom:10px; }
+main a { color:var(--a3q-orange-deep); font-weight:600; }
+
+/* ---- the announcement list ----
+   One <li class="post"> per announcement, newest first: date, headline
+   linking to its folder, one-paragraph blurb. Adding an announcement is a
+   new <li> here and a new folder under /news/, nothing else. ---- */
+main ul.postlist { list-style:none; margin:40px 0 0; padding:0; }
+main ul.postlist > li { margin:0; padding:30px 0;
+  border-top:1px solid var(--a3q-rule); }
+main ul.postlist > li:last-child { border-bottom:1px solid var(--a3q-rule); }
+.postlist .date { font-family:var(--a3q-font-mono); font-size:14px; font-weight:500;
+  letter-spacing:0.06em; text-transform:uppercase; color:var(--a3q-text-secondary);
+  margin:0 0 10px; }
+.postlist h2 { font-size:clamp(22px,2.2vw,26px); font-weight:700; line-height:1.22;
+  letter-spacing:-0.5px; margin:0 0 10px; }
+.postlist h2 a { color:var(--a3q-white); font-weight:700; text-decoration:none;
+  border-bottom:1px solid var(--a3q-rule); }
+.postlist h2 a:hover, .postlist h2 a:focus-visible { color:var(--a3q-orange);
+  border-bottom-color:var(--a3q-orange); }
+.postlist .blurb { color:var(--a3q-text-secondary); margin:0; }
+main strong { font-weight:700; }
+.note { border-left:3px solid var(--a3q-orange); padding-left:clamp(18px,2.6vw,26px);
+  margin:26px 0 30px; }
+.note p { font-size:17px; font-weight:600; margin-bottom:10px; }
+
+/* ---- the address, assembled at runtime; the markup holds the fallback ---- */
+.a3qmail { font-weight:700; }
+.a3qmail a { color:var(--a3q-orange-deep); text-decoration:none;
+  border-bottom:2px solid currentColor; }
+
+/* ---- footer ---- */
+footer { background:var(--a3q-graphite); color:var(--a3q-white);
+  border-top:1px solid var(--a3q-rule-dark); padding:clamp(48px,6vw,72px) 0 40px; }
+.foot-top { display:flex; flex-wrap:wrap; gap:32px; justify-content:space-between;
+  align-items:flex-start; }
+footer .logo { height:30px; }
+.foot-meta { color:var(--a3q-text-secondary-dark); font-size:14px; line-height:1.5; }
+.foot-links { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:24px; }
+.foot-links a { display:inline-flex; align-items:center; min-height:44px;
+  color:var(--a3q-white); font-size:14px; font-weight:500; text-decoration:none;
+  border-bottom:1px solid var(--a3q-rule-dark); }
+.foot-links a:hover, .foot-links a:focus-visible { color:var(--a3q-orange);
+  border-bottom-color:var(--a3q-orange); }
+.foot-rule { border:0; border-top:1px solid var(--a3q-rule-dark); margin:40px 0 24px; }
+
+a:focus-visible, button:focus-visible { outline:3px solid var(--a3q-orange); outline-offset:3px; }
+.skip { position:absolute; left:-9999px; color:var(--a3q-white);
+  background:var(--a3q-graphite); font-size:16px; font-weight:600; text-decoration:none; }
+.skip:focus { left:var(--gutter); top:12px; z-index:50;
+  display:inline-flex; align-items:center; min-height:44px; padding:0 20px; }
+</style>
+<style>
+/* the section nav, same shape as the homepage's */
+header nav ul { list-style:none; display:flex; flex-wrap:wrap; gap:clamp(14px,2vw,30px);
+  margin:0; padding:0; }
+header nav a { display:inline-flex; align-items:center; min-height:44px;
+  color:var(--a3q-white); font-size:15px; font-weight:600; text-decoration:none; }
+header nav a:hover, header nav a:focus-visible { color:var(--a3q-orange); }
+header nav a.here { color:var(--a3q-orange); }
+.phone-only { display:none; }
+/* On a phone the homepage hides its section nav rather than let a sticky
+   header eat a fifth of the screen. These pages do the same and show the
+   back link the other hand-built pages use, so there is still a way home. */
+@media (max-width:620px) {
+  header nav { display:none; }
+  .phone-only { display:inline-flex; }
+}
+
+/* ============================================================
+   TECHNOLOGY SECTION
+   Landing page and article template. Tokens come from the shell
+   block above; nothing new is invented here.
+
+   On colour: the source mockup separated "exposed" from "protected"
+   with red and teal. A3Q's palette carries one accent on a dark
+   ground and the brand rules bar red and blue, so state is carried
+   by the padlock icon and a written label first, with orange
+   reserved for the protected state and a warm grey for the exposed
+   one. Nothing depends on colour alone, which is also what
+   colour-blind readers need.
+   ============================================================ */
+
+.t-hero { padding:clamp(44px,6vw,76px) 0 clamp(26px,3.4vw,38px); }
+.eyebrow { font-family:var(--a3q-font-mono); font-size:13px; font-weight:500;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--a3q-orange); margin:0 0 16px; }
+.t-hero h1 { font-size:clamp(32px,5vw,46px); font-weight:800; line-height:1.06;
+  letter-spacing:-1.4px; margin:0 0 18px; max-width:18ch; }
+.t-hero .intro { font-size:clamp(18px,1.5vw,21px); line-height:1.6;
+  color:var(--a3q-text-secondary); max-width:62ch; margin:0; }
+
+/* ---- featured article, then the rest newest first ----
+   Adding an article: a new folder under /technology/, a new
+   <li class="t-item"> at the top of the list below, and its URL in
+   sitemap.xml. To change which article is featured, move its content
+   into <article class="t-feature"> and drop the previous feature into
+   the list. Nothing else on this page changes. ---- */
+.t-feature { display:block; margin:clamp(34px,4.6vw,52px) 0 0;
+  padding:clamp(26px,3.4vw,38px); background:var(--a3q-raised);
+  border:1px solid var(--a3q-rule); border-left:3px solid var(--a3q-orange); }
+.t-cat { font-family:var(--a3q-font-mono); font-size:12px; font-weight:500;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--a3q-orange); margin:0 0 12px; }
+.t-feature h2 { font-size:clamp(23px,2.6vw,32px); font-weight:700; line-height:1.18;
+  letter-spacing:-0.7px; margin:0 0 14px; max-width:24ch; }
+.t-feature h2 a { color:var(--a3q-white); text-decoration:none; }
+.t-feature h2 a:hover, .t-feature h2 a:focus-visible { color:var(--a3q-orange); }
+.t-feature .t-sum { font-size:19px; line-height:1.58; color:var(--a3q-text-secondary);
+  max-width:60ch; margin:0 0 16px; }
+.t-byline { font-family:var(--a3q-font-mono); font-size:13px;
+  color:var(--a3q-text-secondary); margin:0; }
+
+.t-list { list-style:none; margin:clamp(30px,4vw,44px) 0 0; padding:0; }
+.t-item { border-top:1px solid var(--a3q-rule); padding:28px 0; }
+.t-item:last-child { border-bottom:1px solid var(--a3q-rule); }
+.t-item h3 { font-size:clamp(19px,1.9vw,23px); font-weight:700; line-height:1.24;
+  letter-spacing:-0.4px; margin:0 0 10px; }
+.t-item h3 a { color:var(--a3q-white); text-decoration:none; }
+.t-item h3 a:hover, .t-item h3 a:focus-visible { color:var(--a3q-orange); }
+.t-item p { color:var(--a3q-text-secondary); margin:0; max-width:62ch; font-size:17.5px; }
+
+/* ---- article ---- */
+.art { max-width:none; }
+.art-head { max-width:46rem; }
+.art-head h1 { font-size:clamp(31px,4.6vw,44px); font-weight:800; line-height:1.07;
+  letter-spacing:-1.3px; margin:0 0 18px; }
+.art-head .dek { font-size:clamp(19px,1.6vw,22px); line-height:1.55;
+  color:var(--a3q-text-secondary); margin:0 0 26px; }
+.art-byline { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:baseline;
+  font-family:var(--a3q-font-mono); font-size:13.5px; color:var(--a3q-text-secondary);
+  padding-top:18px; border-top:1px solid var(--a3q-rule); margin:0 0 clamp(34px,4.4vw,48px); }
+.art-byline b { color:var(--a3q-white); font-weight:600; }
+
+.prose { max-width:42rem; }
+.prose p { font-size:clamp(19px,1.4vw,21px); line-height:1.66; margin:0 0 20px; }
+.prose h2 { font-size:clamp(22px,2.3vw,27px); font-weight:700; line-height:1.2;
+  letter-spacing:-0.6px; margin:clamp(44px,5.4vw,62px) 0 16px;
+  padding-top:22px; border-top:1px solid var(--a3q-rule); scroll-margin-top:92px; }
+.prose h2 .sec-num { display:block; font-family:var(--a3q-font-mono); font-size:12px;
+  font-weight:500; letter-spacing:.12em; color:var(--a3q-orange); margin-bottom:8px;
+  letter-spacing:.14em; }
+.prose ol, .prose ul { margin:0 0 20px; padding-left:24px; }
+.prose li { font-size:clamp(19px,1.4vw,21px); line-height:1.64; margin-bottom:12px; }
+.prose a { color:var(--a3q-orange-deep); font-weight:600; }
+.prose strong { font-weight:700; color:var(--a3q-white); }
+
+.opening { border-left:3px solid var(--a3q-orange);
+  padding:2px 0 2px clamp(18px,2.6vw,26px); margin:0 0 24px; }
+.opening p { font-size:clamp(19px,1.6vw,22px); line-height:1.56; margin:0; }
+.turn { font-size:clamp(18px,1.5vw,20px) !important; font-weight:700;
+  color:var(--a3q-orange) !important; margin:0 0 30px !important; }
+.closer { font-size:clamp(23px,2.4vw,29px); font-weight:800; letter-spacing:-0.6px;
+  margin:4px 0 26px !important; }
+.about-author { font-size:16px !important; color:var(--a3q-text-secondary);
+  border-top:1px solid var(--a3q-rule); padding-top:16px; }
+
+/* ---- figures ---- */
+.fig-wrap { max-width:52rem; margin:clamp(30px,4vw,42px) 0; }
+.fig { background:var(--a3q-raised); border:1px solid var(--a3q-rule);
+  padding:clamp(20px,2.6vw,28px); }
+.fig-num { font-family:var(--a3q-font-mono); font-size:12px; font-weight:500;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--a3q-orange); margin:0 0 8px; }
+.fig-title { font-size:clamp(17px,1.6vw,20px); font-weight:700; line-height:1.3;
+  letter-spacing:-0.3px; margin:0 0 8px; }
+.fig-sub { font-size:16px; line-height:1.5; color:var(--a3q-text-secondary); margin:0 0 20px; }
+.fig-note { margin-top:18px; padding-top:12px; border-top:1px solid var(--a3q-rule);
+  font-size:14.5px; line-height:1.55; color:var(--a3q-text-secondary); }
+.fig-note a { color:var(--a3q-orange-deep); font-weight:600; }
+
+/* state: icon and label carry the meaning, never colour alone */
+.ico { width:17px; height:19px; flex:none; }
+.ico.ok { color:var(--a3q-orange); }
+.ico.at-risk { color:#8A8A8A; }
+
+.steps { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.step { border:1px solid var(--a3q-rule); padding:16px; background:var(--a3q-graphite); }
+.step-num { font-family:var(--a3q-font-mono); font-size:13px; font-weight:500;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--a3q-text-secondary); }
+.step-name { font-size:17px; font-weight:700; margin:3px 0 6px; }
+.step-desc { font-size:15.5px; line-height:1.5; color:var(--a3q-text-secondary); margin:0 0 14px; }
+.state { display:flex; gap:10px; align-items:flex-start; padding:11px 12px; margin-top:8px;
+  border:1px solid var(--a3q-rule); }
+.state.ok { border-left:3px solid var(--a3q-orange); }
+.state.at-risk { border-left:3px dashed #8A8A8A; }
+.state .ico { margin-top:2px; }
+.state-label { font-size:14px; font-weight:700; line-height:1.35; }
+.state-note { font-size:14px; line-height:1.45; color:var(--a3q-text-secondary); margin-top:2px; }
+
+.hybrid { display:grid; grid-template-columns:1fr auto 1fr auto 1.25fr; gap:12px; align-items:stretch; }
+.lockcard { border:1px solid var(--a3q-orange); padding:16px 14px; text-align:center;
+  background:var(--a3q-graphite); display:flex; flex-direction:column; justify-content:center; }
+.lockcard .ico { width:26px; height:30px; margin:0 auto 8px; }
+.lockcard b { display:block; font-size:15px; }
+.lockcard small { display:block; font-size:12.5px; color:var(--a3q-text-secondary);
+  line-height:1.4; margin-top:4px; }
+.op { align-self:center; font-family:var(--a3q-font-mono); font-size:22px;
+  font-weight:600; color:var(--a3q-text-secondary); }
+.result { border-left:3px solid var(--a3q-orange); background:var(--a3q-graphite);
+  padding:16px; font-size:15.5px; line-height:1.5; color:var(--a3q-text-secondary);
+  display:flex; flex-direction:column; justify-content:center; }
+.result b { display:block; font-size:16px; color:var(--a3q-white); margin-bottom:4px; }
+
+.hub { display:grid; grid-template-columns:0.9fr 44px 1fr 44px 1.5fr; gap:8px; align-items:center; }
+.node { border:1px solid var(--a3q-rule); padding:15px 12px; text-align:center;
+  font-size:14.5px; font-weight:700; background:var(--a3q-graphite); }
+.node small { display:block; font-weight:400; font-size:12.5px;
+  color:var(--a3q-text-secondary); margin-top:3px; }
+.node.core { border-color:var(--a3q-orange); }
+.hoplink { position:relative; height:2px; background:var(--a3q-orange); }
+.hoplink::after { content:""; position:absolute; right:-1px; top:-4px;
+  border-left:7px solid var(--a3q-orange); border-top:5px solid transparent;
+  border-bottom:5px solid transparent; }
+.chips { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+.chip { display:flex; gap:8px; align-items:center; font-size:13px; font-weight:600;
+  border:1px solid var(--a3q-rule); border-left:2px solid var(--a3q-orange);
+  padding:8px 10px; background:var(--a3q-graphite); }
+.vault { margin-top:14px; display:flex; gap:10px; align-items:flex-start; font-size:14px;
+  line-height:1.5; padding:12px; border:1px dashed var(--a3q-rule); color:var(--a3q-text-secondary); }
+.vault b { color:var(--a3q-white); }
+
+/* timelines */
+.tl-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.tl-svg { width:100%; min-width:620px; height:auto; display:block; overflow:visible; }
+.swipe-hint { display:none; font-family:var(--a3q-font-mono); font-size:13px;
+  color:var(--a3q-text-secondary); margin-bottom:8px; }
+.tl-hit { cursor:pointer; }
+.tl-hit:focus-visible { outline:3px solid var(--a3q-orange); outline-offset:2px; }
+.legend { display:flex; gap:20px; flex-wrap:wrap; font-size:13px;
+  color:var(--a3q-text-secondary); margin-bottom:14px; }
+.legend span { display:inline-flex; align-items:center; gap:7px; }
+
+/* The milestone detail is written out here as well as shown on the chart,
+   so it is in the page for search engines, AI crawlers, screen readers and
+   anyone who never hovers. The chart is the quick read; this is the record. */
+.tl-detail { list-style:none; margin:20px 0 0; padding:18px 0 0;
+  border-top:1px solid var(--a3q-rule); display:grid; gap:14px; }
+.tl-detail li { display:grid; grid-template-columns:116px 1fr; gap:4px 16px; }
+.tl-detail .d { font-family:var(--a3q-font-mono); font-size:12.5px;
+  color:var(--a3q-orange); letter-spacing:.06em; padding-top:2px; }
+.tl-detail .l { font-size:15px; font-weight:700; line-height:1.35; }
+.tl-detail .x { grid-column:2; font-size:15px; line-height:1.55;
+  color:var(--a3q-text-secondary); }
+.tl-detail li.ours .l { color:var(--a3q-orange); }
+
+/* vendor questions */
+.qs { display:grid; gap:12px; margin:8px 0 26px; max-width:42rem; }
+.q { display:grid; grid-template-columns:34px 1fr; gap:14px; background:var(--a3q-raised);
+  border:1px solid var(--a3q-rule); padding:16px 18px; }
+.q-n { font-family:var(--a3q-font-mono); font-size:20px; font-weight:600;
+  color:var(--a3q-orange); line-height:1.2; }
+.q-ask { font-size:16.5px; font-weight:700; line-height:1.4; margin:0 0 6px; }
+.q-hear { font-size:15.5px; line-height:1.55; color:var(--a3q-text-secondary); margin:0; }
+
+/* closing box */
+.closebox { max-width:42rem; margin:clamp(40px,5vw,58px) 0 0;
+  background:var(--a3q-raised); border:1px solid var(--a3q-rule);
+  border-left:3px solid var(--a3q-orange); padding:clamp(24px,3vw,32px); }
+.closebox .eyebrow { margin-bottom:10px; }
+.closebox p { font-size:clamp(18px,1.5vw,21px); line-height:1.5; margin:0 0 20px; }
+.btn { display:inline-flex; align-items:center; min-height:48px; padding:0 24px;
+  background:var(--a3q-orange); color:var(--a3q-graphite); font-size:16px;
+  font-weight:700; text-decoration:none; border:2px solid var(--a3q-orange); }
+.btn:hover, .btn:focus-visible { background:transparent; color:var(--a3q-orange); }
+
+/* glossary and sources: open by default, never behind a click, so the
+   words are in the page for crawlers and for anyone reading on a phone */
+.endmatter { max-width:42rem; margin:clamp(44px,5.4vw,62px) 0 0;
+  padding-top:24px; border-top:1px solid var(--a3q-rule); }
+.endmatter h2 { font-size:19px; font-weight:700; letter-spacing:-0.3px;
+  margin:0 0 16px; padding:0; border:0; }
+.endmatter + .endmatter { margin-top:clamp(30px,3.6vw,40px); }
+.gloss { display:grid; grid-template-columns:200px 1fr; gap:10px 20px; margin:0; }
+.gloss dt { font-weight:700; font-size:15px; }
+.gloss dd { margin:0; font-size:15px; line-height:1.55; color:var(--a3q-text-secondary); }
+.srcs { font-size:15.5px; line-height:1.65; color:var(--a3q-text-secondary); }
+.srcs a { color:var(--a3q-orange-deep); font-weight:600; }
+.srcs code { font-family:var(--a3q-font-mono); font-size:13px; color:var(--a3q-white); }
+
+@media (max-width:760px) {
+  .steps { grid-template-columns:1fr; }
+  .hybrid { grid-template-columns:1fr; }
+  .op { text-align:center; }
+  .hub { grid-template-columns:1fr; }
+  .hoplink { width:2px; height:26px; margin:0 auto; }
+  .hoplink::after { right:-4px; top:auto; bottom:-1px;
+    border-left:5px solid transparent; border-right:5px solid transparent;
+    border-top:7px solid var(--a3q-orange); border-bottom:none; }
+  .chips { grid-template-columns:1fr; }
+  .gloss { grid-template-columns:1fr; gap:4px; }
+  .gloss dd { margin-bottom:12px; }
+  .tl-detail li { grid-template-columns:1fr; }
+  .tl-detail .x { grid-column:1; }
+  .swipe-hint { display:block; }
+  .q { grid-template-columns:28px 1fr; gap:10px; padding:14px; }
+}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5SG8HF32"
+height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="home" href="/" aria-label="A3Q home"><svg class="logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2597.76 847.8"><g fill="#FFFFFF" transform="translate(-11,757.8) scale(1,-1)"><path d="M11 0 263 745H469L721 0H552L502 152H229L179 0ZM272 287H459L345 639H387Z" transform="translate(0,0) scale(1.0)"/><path d="M292 -12Q230 -12 174.0 11.5Q118 35 79.0 78.0Q40 121 27 179L164 225Q181 177 214.0 152.5Q247 128 292 128Q329 128 355.5 142.0Q382 156 397.0 181.5Q412 207 412 241Q412 275 397.5 299.5Q383 324 356.5 337.5Q330 351 292 351Q270 351 248.0 346.0Q226 341 208 332L172 407L363 615H72V745H537V625L341 402L346 465Q413 465 462.5 437.5Q512 410 539.5 361.0Q567 312 567 247Q567 173 531.0 114.0Q495 55 433.0 21.5Q371 -12 292 -12Z" transform="translate(710,0) scale(1.0)"/><path d="M439 -12Q355 -12 283.0 17.0Q211 46 157.5 98.5Q104 151 74.0 221.0Q44 291 44 373Q44 455 73.5 525.0Q103 595 156.5 647.0Q210 699 282.0 728.0Q354 757 439 757Q524 757 596.0 728.0Q668 699 721.5 647.0Q775 595 804.5 525.0Q834 455 834 373Q834 291 804.0 221.0Q774 151 720.5 98.5Q667 46 595.0 17.0Q523 -12 439 -12ZM439 128Q490 128 533.5 146.0Q577 164 610.0 196.5Q643 229 661.0 274.0Q679 319 679 373Q679 427 661.0 471.5Q643 516 610.0 549.0Q577 582 533.5 599.5Q490 617 439 617Q388 617 344.5 599.5Q301 582 268.0 549.0Q235 516 217.0 471.5Q199 427 199 373Q199 319 217.0 274.0Q235 229 268.0 196.5Q301 164 344.5 146.0Q388 128 439 128ZM597 -90 375 298H535L760 -90Z" transform="translate(1300,0) scale(1.0)"/><path d="M189 298V641H82V745H415V641H310V298ZM443 298V745H562L730 536H675L835 745H954V298H834V619L885 609L708 397H690L522 609L564 619V298Z" transform="translate(2189,430) scale(0.44)"/></g></svg></a>
+    <nav aria-label="Primary">
+        <ul>
+          <li><a href="/#why">Why we exist</a></li>
+          <li><a href="/#companies">The companies</a></li>
+          <li><a class="here" href="/technology/" aria-current="true">Technology</a></li>
+          <li><a href="/#how">How we work</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    <a class="hlink phone-only" href="/">Back to a3quumsolutions.com</a>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <div class="t-hero">
+    <p class="eyebrow">Technology</p>
+    <h1>What we build and why we build it that way.</h1>
+    <p class="intro">Some of our most interesting work happens where customers will never see it. Here, the engineers behind A3Q share the problems they&rsquo;re solving, the decisions they&rsquo;re making and what they&rsquo;re learning. Sometimes they&rsquo;ll write about something simply because they couldn&rsquo;t leave it alone.</p>
+  </div>
+
+  <!-- ============================================================
+       THE FEATURED ARTICLE
+       One article is featured. To feature a different one, move its
+       details into this block and add the one leaving it to the top
+       of the list below. Nothing else on this page changes.
+       ============================================================ -->
+  <article class="t-feature">
+    <p class="t-cat">Security</p>
+    <h2><a href="/technology/post-quantum-encryption/">Recorded Today, Read Tomorrow: Why We Moved to Quantum-Resistant Encryption</a></h2>
+    <p class="t-sum">Encrypted traffic recorded today could be read years from now. Here is how that works, what we changed and how we tested it.</p>
+    <p class="t-byline">By Adil Patel, CTO &middot; December 2026 &middot; 6 min read</p>
+  </article>
+
+  <!-- ============================================================
+       EARLIER ARTICLES, NEWEST FIRST
+       A new article is a new folder under /technology/, a new
+       <li class="t-item"> at the top of this list, and its URL in
+       sitemap.xml. Categories carry no pages of their own, so a
+       category never sits empty.
+       ============================================================ -->
+  <ul class="t-list">
+    <li class="t-item">
+      <p class="t-cat">Data</p>
+      <h3><a href="/campaign-data-separation/">Campaign data privacy and ownership</a></h3>
+      <p>VoteCivic, SignalVote and VeritasAssembly each run on a separate server with a separate database. What that means for a campaign&rsquo;s records.</p>
+    </li>
+  </ul>
+
+</div>
+</main>
+
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <svg class="logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2597.76 847.8"><g fill="#FFFFFF" transform="translate(-11,757.8) scale(1,-1)"><path d="M11 0 263 745H469L721 0H552L502 152H229L179 0ZM272 287H459L345 639H387Z" transform="translate(0,0) scale(1.0)"/><path d="M292 -12Q230 -12 174.0 11.5Q118 35 79.0 78.0Q40 121 27 179L164 225Q181 177 214.0 152.5Q247 128 292 128Q329 128 355.5 142.0Q382 156 397.0 181.5Q412 207 412 241Q412 275 397.5 299.5Q383 324 356.5 337.5Q330 351 292 351Q270 351 248.0 346.0Q226 341 208 332L172 407L363 615H72V745H537V625L341 402L346 465Q413 465 462.5 437.5Q512 410 539.5 361.0Q567 312 567 247Q567 173 531.0 114.0Q495 55 433.0 21.5Q371 -12 292 -12Z" transform="translate(710,0) scale(1.0)"/><path d="M439 -12Q355 -12 283.0 17.0Q211 46 157.5 98.5Q104 151 74.0 221.0Q44 291 44 373Q44 455 73.5 525.0Q103 595 156.5 647.0Q210 699 282.0 728.0Q354 757 439 757Q524 757 596.0 728.0Q668 699 721.5 647.0Q775 595 804.5 525.0Q834 455 834 373Q834 291 804.0 221.0Q774 151 720.5 98.5Q667 46 595.0 17.0Q523 -12 439 -12ZM439 128Q490 128 533.5 146.0Q577 164 610.0 196.5Q643 229 661.0 274.0Q679 319 679 373Q679 427 661.0 471.5Q643 516 610.0 549.0Q577 582 533.5 599.5Q490 617 439 617Q388 617 344.5 599.5Q301 582 268.0 549.0Q235 516 217.0 471.5Q199 427 199 373Q199 319 217.0 274.0Q235 229 268.0 196.5Q301 164 344.5 146.0Q388 128 439 128ZM597 -90 375 298H535L760 -90Z" transform="translate(1300,0) scale(1.0)"/><path d="M189 298V641H82V745H415V641H310V298ZM443 298V745H562L730 536H675L835 745H954V298H834V619L885 609L708 397H690L522 609L564 619V298Z" transform="translate(2189,430) scale(0.44)"/></g></svg>
+        <p class="foot-meta" style="margin-top:18px;max-width:34ch">Software for markets that deserve better and companies to deliver it to them.</p>
+      </div>
+      <ul class="foot-links">
+        <li><a href="/technology/">Technology</a></li>
+        <li><a href="/news/">News</a></li>
+        <li><a href="/campaign-data-separation/">Campaign Data Separation</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms of use</a></li>
+      </ul>
+    </div>
+    <hr class="foot-rule">
+    <p class="foot-meta">600 Beacon Pkwy W, Suite 440, Birmingham, AL 35209</p>
+    <p class="foot-meta">&copy; 2026 Aequum Solutions, Inc.</p>
+  </div>
+</footer>
+<script>
+/* Address assembled at runtime by design. Do not replace it with a literal
+   address; the readable fallback in the markup covers no-JavaScript. */
+(function(){
+  var P = ['tom','a3quumsolutions','com'];
+  var addr = P[0] + String.fromCharCode(64) + P[1] + '.' + P[2];
+  var mail = document.querySelectorAll('.a3qmail');
+  for (var m=0;m<mail.length;m++) {
+    /* data-label renders a word instead of the address; without it the
+       address itself is the link text, which is what a legal page needs. */
+    var label = mail[m].getAttribute('data-label') || addr;
+    mail[m].innerHTML = '<a href="mailto:' + addr + '">' + label + '</a>';
+  }
+})();
+</script>
+
+</body>
+</html>
