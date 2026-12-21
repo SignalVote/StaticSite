@@ -256,6 +256,29 @@ nav a:hover, nav a:focus-visible { color:var(--a3q-orange); }
 /* ---- technology block ---- */
 .techlinks { margin-top:30px; display:flex; flex-direction:column;
   align-items:flex-start; gap:4px; }
+/* a section landed on by an anchor must clear the sticky header */
+section[id] { scroll-margin-top:84px; }
+/* keeps a compound word whole across a line break */
+.keep { white-space:nowrap; }
+/* the card under the permanent statement; its contents rotate */
+.latest { margin-top:clamp(32px,4vw,46px); max-width:44rem;
+  background:var(--a3q-graphite); border:1px solid var(--a3q-rule);
+  border-left:3px solid var(--a3q-orange); padding:clamp(22px,2.8vw,30px); }
+.latest-label { font-family:var(--a3q-font-mono); font-size:13px; font-weight:500;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--a3q-text-secondary);
+  margin:0 0 14px; }
+.latest-title { font-size:clamp(20px,2.1vw,26px); font-weight:700; line-height:1.2;
+  letter-spacing:-0.5px; margin:0 0 12px; max-width:26ch; }
+.latest-title a { color:var(--a3q-white); text-decoration:none; }
+.latest-title a:hover, .latest-title a:focus-visible { color:var(--a3q-orange); }
+.latest-sum { font-size:18px; line-height:1.55; color:var(--a3q-text-secondary);
+  margin:0 0 14px; max-width:58ch; }
+.latest-by { font-family:var(--a3q-font-mono); font-size:13px;
+  color:var(--a3q-text-secondary); margin:0 0 18px; }
+.latest-go { margin:0; }
+.latest-go a { display:inline-flex; align-items:center; min-height:44px;
+  font-size:17px; font-weight:700; color:var(--a3q-orange);
+  text-decoration:none; border-bottom:2px solid currentColor; width:max-content; }
 .techlinks a { display:inline-flex; align-items:center; min-height:44px;
   text-decoration:none; width:max-content; max-width:100%; }
 .techlinks .t-main { font-size:19px; font-weight:700; color:var(--a3q-orange);
@@ -350,7 +373,10 @@ a:focus-visible, button:focus-visible { outline:3px solid var(--a3q-orange); out
 
   /* the records rule draws downward */
   .js .answer::before { transform:scaleY(0); transition:transform .8s cubic-bezier(.19,.72,.24,1) .14s; }
-  .js .answer.in::before { transform:scaleY(1); }
+  /* transform:none, not scaleY(1): an identity transform leaves the bar on
+     its own compositing layer, where its fractional width and height paint
+     with a visible seam. Reported as a stray orange mark and dot. */
+  .js .answer.in::before { transform:none; }
 
   /* the three rules draw in sequence, then their copy rises */
   .js .part::before { transform:scaleX(0); transition:transform .66s cubic-bezier(.19,.72,.24,1) var(--d,0s); }
@@ -387,9 +413,8 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     <nav aria-label="Primary">
       <ul>
         <li><a href="#why">Why we exist</a></li>
-        <li><a href="#companies">The companies</a></li>
-        <li><a href="/technology/">Technology</a></li>
         <li><a href="#how">How we work</a></li>
+        <li><a href="/technology/">Technology</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -416,7 +441,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
         <p>Whatever the reason, these organizations end up last on the list for the software everybody else takes for granted.</p>
       </div>
       <div class="statement" data-anim="u">
-        <p>A complicated market shouldn&rsquo;t mean second-rate software.</p>
+        <p data-anim="wipe">A complicated market shouldn&rsquo;t mean <span class="keep">second-rate</span> software.</p>
       </div>
     </div>
   </section>
@@ -452,6 +477,31 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     </div>
   </section>
 
+
+  <section id="how">
+    <div class="wrap">
+      <p class="eyebrow" data-anim="l">Access is critical</p>
+      <h2 class="page-title measure" data-anim="l" style="--d:.08s">The difference is the market piece.</h2>
+      <p class="body-large measure" data-anim="u" style="margin-top:22px;--d:.16s">Getting software into a challenging market means navigating inconsistent cycles, gated channels, and closely held connections. We shape both the product and the company around these complexities, because that&rsquo;s what decides whether anyone actually gets to use it.</p>
+      <div class="parts">
+        <div class="part" data-anim="u" style="--d:.00s">
+          <p class="mono-label">Engineer</p>
+          <h3>The product</h3>
+          <p>High-quality software, purpose-built to meet an industry&rsquo;s challenges and make the work easier.</p>
+        </div>
+        <div class="part" data-anim="u" style="--d:.14s">
+          <p class="mono-label">Steward</p>
+          <h3>The company</h3>
+          <p>One or more companies for each product, each with its own identity, built to become a sincere part of the market it serves. That means bringing in people who already live in it.</p>
+        </div>
+        <div class="part" data-anim="u" style="--d:.28s">
+          <p class="mono-label">Deliver</p>
+          <h3>The distribution</h3>
+          <p>Large companies don&rsquo;t think this part is worth the trouble. Small ones can&rsquo;t afford it. We find the channels anyway.</p>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="inverse" id="companies">
     <div class="wrap">
       <p class="eyebrow" data-anim="l">The companies</p>
@@ -476,46 +526,36 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     </div>
   </section>
 
-  <section id="how">
-    <div class="wrap">
-      <p class="eyebrow" data-anim="l">How we work</p>
-      <h2 class="page-title measure" data-anim="l" style="--d:.08s">The difference is the market piece.</h2>
-      <p class="body-large measure" data-anim="u" style="margin-top:22px;--d:.16s">Getting software into a challenging market means navigating inconsistent cycles, gated channels, and closely held connections. We shape both the product and the company around these complexities, because that&rsquo;s what decides whether anyone actually gets to use it.</p>
-      <div class="parts">
-        <div class="part" data-anim="u" style="--d:.00s">
-          <p class="mono-label">Engineer</p>
-          <h3>The product</h3>
-          <p>High-quality software, purpose-built to meet an industry&rsquo;s challenges and make the work easier.</p>
-        </div>
-        <div class="part" data-anim="u" style="--d:.14s">
-          <p class="mono-label">Steward</p>
-          <h3>The company</h3>
-          <p>One or more companies for each product, each with its own identity, built to become a sincere part of the market it serves. That means bringing in people who already live in it.</p>
-        </div>
-        <div class="part" data-anim="u" style="--d:.28s">
-          <p class="mono-label">Deliver</p>
-          <h3>The distribution</h3>
-          <p>Large companies don&rsquo;t think this part is worth the trouble. Small ones can&rsquo;t afford it. We find the channels anyway.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ============================================================
        TECHNOLOGY
-       Permanent block. To feature a different article, change the
-       heading, the paragraph and the first link's href and label.
-       The second link always points at the section itself.
+       The heading, paragraph and "Explore our technology" link are
+       permanent. The card under them shows whichever article is
+       featured on /technology/.
+
+       The card's words are also written here, so the block is right
+       for search engines, AI crawlers and anyone without JavaScript.
+       The small script at the foot of this page reads /technology/
+       and, if a DIFFERENT article is featured there, replaces the
+       card with that one. Feature a new article on /technology/ and
+       this card follows it; update the markup here too and crawlers
+       see it straight away.
        ============================================================ -->
   <section class="muted" id="technology">
     <div class="wrap">
       <p class="eyebrow" data-anim="l">Technology</p>
-      <h2 class="page-title measure" data-anim="l" style="--d:.08s">Campaign data stays sensitive long after Election Day.</h2>
-      <p class="body-large measure" data-anim="u" style="margin-top:22px;--d:.16s">Someone could record encrypted traffic now and try to open it years later. Our CTO explains the problem and what A3Q did about it.</p>
+      <h2 class="page-title measure" data-anim="l" style="--d:.08s">Built for what campaigns will face next.</h2>
+      <p class="body-large measure" data-anim="u" style="margin-top:22px;--d:.16s">Our engineers watch for problems most campaigns haven&rsquo;t run into yet, then fix them before they become a campaign&rsquo;s problem. When they do, they explain what changed and why.</p>
       <p class="techlinks" data-anim="u" style="--d:.24s">
-        <a class="t-main" href="/technology/post-quantum-encryption/">Read Adil&rsquo;s article</a>
-        <a class="t-more" href="/technology/">Explore our technology</a>
+        <a class="t-main" href="/technology/">Explore our technology</a>
       </p>
+
+      <div class="latest" id="latest-article" data-anim="u" style="--d:.32s">
+        <p class="latest-label">Latest from our engineers</p>
+        <h3 class="latest-title"><a href="/technology/post-quantum-encryption/">Recorded Today, Read Tomorrow: Why We Moved to Quantum-Resistant Encryption</a></h3>
+        <p class="latest-sum">Encrypted traffic recorded today could be read years from now. Here is what we changed and how we tested it.</p>
+        <p class="latest-by">Adil Patel, CTO</p>
+        <p class="latest-go"><a href="/technology/post-quantum-encryption/">Read the article</a></p>
+      </div>
     </div>
   </section>
 
@@ -606,6 +646,52 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
       if (!queued) { queued = true; requestAnimationFrame(apply); }
     }, { passive: true });
   }
+})();
+</script>
+
+<script>
+/* The homepage card follows whichever article is featured on /technology/.
+   The card is already written into the markup, so crawlers and anyone
+   without JavaScript get the right article. This only steps in when a
+   DIFFERENT article has been featured there, which is the case between
+   someone updating /technology/ and someone updating this page. One
+   same-origin request, and every failure leaves the markup alone. */
+(function () {
+  var card = document.getElementById('latest-article');
+  if (!card || !window.fetch) return;
+  var current = card.querySelector('.latest-title a');
+  if (!current) return;
+
+  fetch('/technology/', { credentials: 'same-origin' })
+    .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+    .then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var feat = doc.querySelector('.t-feature');
+      if (!feat) return;
+      var link = feat.querySelector('h2 a');
+      if (!link) return;
+
+      var href = link.getAttribute('href');
+      if (!href || href === current.getAttribute('href')) return;  /* same article */
+
+      var title = link.textContent.trim();
+      var sum = feat.querySelector('.t-sum');
+      var by = feat.querySelector('.t-byline');
+      if (!title) return;
+
+      current.setAttribute('href', href);
+      current.textContent = title;
+      var go = card.querySelector('.latest-go a');
+      if (go) go.setAttribute('href', href);
+      if (sum) card.querySelector('.latest-sum').textContent = sum.textContent.trim();
+      /* the card shows the author, not the date and reading time */
+      if (by) {
+        var who = by.textContent.replace(/\u00b7[^\u00b7]*$/, '').replace(/\u00b7[^\u00b7]*$/, '')
+                    .replace(/^\s*By\s+/i, '').trim().replace(/[\u00b7\s]+$/, '');
+        if (who) card.querySelector('.latest-by').textContent = who;
+      }
+    })
+    .catch(function () { /* markup stands */ });
 })();
 </script>
 </body>
