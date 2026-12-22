@@ -304,5 +304,35 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
   }
 })();
 </script>
+
+<script>
+/* ============================================================
+   Measurement. company_click { event, company, link_location }.
+   This release links to all three brands in its body, so
+   link_location is "article".
+   ============================================================ */
+(function () {
+  var BRANDS = {
+    'votecivic.com': 'votecivic',
+    'signalvote.com': 'signalvote',
+    'veritasassembly.com': 'veritasassembly'
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    for (var host in BRANDS) {
+      if (href.indexOf('//' + host) > -1 || href.indexOf('//www.' + host) > -1) {
+        (window.dataLayer = window.dataLayer || []).push({
+          event: 'company_click',
+          company: BRANDS[host],
+          link_location: a.closest('footer') ? 'footer' : 'article'
+        });
+        return;
+      }
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

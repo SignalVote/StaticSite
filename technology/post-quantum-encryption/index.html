@@ -746,7 +746,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     <h2 id="bottom-line"><span class="sec-num">08</span>The bottom line</h2>
     <p>Political campaigns run on trust, relationships, and plans that stay sensitive across multiple election cycles. Protecting tomorrow&rsquo;s secrets means changing how keys are agreed today, before the threat lands rather than after a headline hits.</p>
     <p class="closer">We already have.</p>
-    <p class="about-author">Adil Patel is the CTO of A3Q. A3Q builds software for markets that deserve better, then creates companies to bring it to market.</p>
+    <p class="about-author" data-article-end>Adil Patel is the CTO of A3Q. A3Q builds software for markets that deserve better, then creates companies to bring it to market.</p>
   </div>
 
   <aside class="closebox">
@@ -925,6 +925,35 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
   }
 })();
 
+</script>
+
+<script>
+/* ============================================================
+   Measurement. article_read { event, article } fires once per
+   page load, when the element marked data-article-end scrolls
+   into view. The slug comes from the URL, so a new article only
+   needs data-article-end on its last paragraph.
+
+   No threshold on the observer: a clipped element reports an
+   intersectionRatio of 0 in Chromium, and any threshold above 0
+   would stop this ever firing.
+   ============================================================ */
+(function () {
+  var end = document.querySelector('[data-article-end]');
+  if (!end || !('IntersectionObserver' in window)) return;
+  var slug = location.pathname.replace(/\/+$/, '').split('/').pop();
+  var sent = false;
+  var io = new IntersectionObserver(function (entries) {
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i].isIntersecting && !sent) {
+        sent = true;
+        (window.dataLayer = window.dataLayer || []).push({ event: 'article_read', article: slug });
+        io.disconnect();
+      }
+    }
+  });
+  io.observe(end);
+})();
 </script>
 </body>
 </html>

@@ -446,7 +446,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     </div>
   </section>
 
-  <section class="muted" id="separation">
+  <section class="muted" id="separation" data-block="data_separation">
     <div class="wrap">
       <p class="eyebrow" data-anim="l">Dedicated companies</p>
       <h2 class="page-title measure" data-anim="l" style="--d:.08s" aria-label="Shared industries do not equal shared markets."><span aria-hidden="true">Shared industries <span class="neq">&#8800;</span> shared markets.</span></h2>
@@ -540,7 +540,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
        this card follows it; update the markup here too and crawlers
        see it straight away.
        ============================================================ -->
-  <section class="muted" id="technology">
+  <section class="muted" id="technology" data-block="technology">
     <div class="wrap">
       <p class="eyebrow" data-anim="l">Technology</p>
       <h2 class="page-title measure" data-anim="l" style="--d:.08s">Built for what campaigns will face next.</h2>
@@ -692,6 +692,55 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
       }
     })
     .catch(function () { /* markup stands */ });
+})();
+</script>
+
+<script>
+/* ============================================================
+   Measurement. dataLayer pushes only: Web Analytics builds the
+   Google Tag Manager tags that read them.
+
+   home_block_click  { event, block }
+   company_click     { event, company, link_location }
+
+   A link to one of the three brands is a company_click and never
+   also a block click, so the companies section does not count
+   twice. To track a new block, put data-block="short_name" on its
+   section; nothing here needs editing.
+   ============================================================ */
+(function () {
+  var BRANDS = {
+    'votecivic.com': 'votecivic',
+    'signalvote.com': 'signalvote',
+    'veritasassembly.com': 'veritasassembly'
+  };
+  function brandOf(href) {
+    for (var host in BRANDS) {
+      if (href.indexOf('//' + host) > -1 || href.indexOf('//www.' + host) > -1) return BRANDS[host];
+    }
+    return null;
+  }
+  function push(obj) { (window.dataLayer = window.dataLayer || []).push(obj); }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+
+    var brand = brandOf(a.getAttribute('href') || '');
+    if (brand) {
+      push({
+        event: 'company_click',
+        company: brand,
+        link_location: a.closest('#companies') ? 'companies_section'
+                     : a.closest('footer')     ? 'footer'
+                     : 'article'
+      });
+      return;
+    }
+
+    var block = a.closest('[data-block]');
+    if (block) push({ event: 'home_block_click', block: block.getAttribute('data-block') });
+  }, true);
 })();
 </script>
 </body>
