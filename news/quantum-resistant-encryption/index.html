@@ -45,7 +45,7 @@
       "headline": "A3Q Adds Quantum-Resistant Encryption to Campaign Software, Urges Others to Follow",
       "description": "New encryption helps keep campaign data private long after Election Day.",
       "datePublished": "2026-12-22T09:00:00-06:00",
-      "dateModified": "2026-12-22T17:45:00-06:00",
+      "dateModified": "2026-12-22T18:25:00-06:00",
       "image": "https://a3quumsolutions.com/assets/A3Q_quantum_encryption_card_2400x1254.png",
       "url": "https://a3quumsolutions.com/news/quantum-resistant-encryption/",
       "mainEntityOfPage": "https://a3quumsolutions.com/news/quantum-resistant-encryption/",
@@ -426,6 +426,8 @@ header nav a.here { color:var(--a3q-orange); }
   .swipe-hint { display:block; }
   .q { grid-template-columns:28px 1fr; gap:10px; padding:14px; }
 }
+/* the standfirst sits in italics on the release, per Steph */
+.doc .lede { font-style:italic; }
 .endmark { font-family:var(--a3q-font-mono); letter-spacing:.4em; color:var(--a3q-text-secondary); margin-top:36px; }
 .doc .eyebrow { margin-bottom:14px; }
 </style>
@@ -467,8 +469,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
   <p>Based in Birmingham, Alabama, A3Q builds software for markets that have historically been underserved by technology. The company combines modern software development with market-specific expertise to deliver products that address real operational challenges. Its first focus is campaign technology, where its platform brings fundraising, finance, compliance, field operations, and campaign management together in a single system.</p>
 
   <h2>Media Contact</h2>
-  <p>Steph Bilovsky, VP Marketing<br>
-  <span class="a3qmail">steph [at] a3quumsolutions [dot] com</span><br>
+  <p><span class="a3qmail" data-label="Steph Bilovsky">steph [at] a3quumsolutions [dot] com</span>, VP Marketing<br>
   <a href="tel:+12059464100">(205)&nbsp;946-4100</a></p>
 
   <p class="endmark">&#35; &#35; &#35;</p>
@@ -501,7 +502,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 /* Address assembled at runtime by design. Do not replace it with a literal
    address; the readable fallback in the markup covers no-JavaScript. */
 (function(){
-  var P = ['tom','a3quumsolutions','com'];
+  var P = ['steph','a3quumsolutions','com'];
   var addr = P[0] + String.fromCharCode(64) + P[1] + '.' + P[2];
   var mail = document.querySelectorAll('.a3qmail');
   for (var m=0;m<mail.length;m++) {
