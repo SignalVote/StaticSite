@@ -106,6 +106,10 @@
   --a3q-orange:#FF5A1F; --a3q-graphite:#0D0D0D; --a3q-white:#FFFFFF;
   /* One orange on a dark ground: Orange Deep fails at 3.83:1 on graphite. */
   --a3q-orange-deep:#FF5A1F;
+  /* orange text on the dark background: the brand orange at full
+     saturation closes up and blooms at small sizes on phone screens.
+     8.4:1 on graphite, against 6.2:1 for the brand orange. */
+  --a3q-orange-light:#FF8A5B;
   --a3q-light-gray:#F2F2F2; --a3q-raised:#161616;
   --a3q-text-secondary:#C9C9C9; --a3q-text-secondary-dark:#C9C9C9;
   --a3q-rule:#2A2A2A; --a3q-rule-dark:#2A2A2A;
@@ -304,8 +308,8 @@ header nav a.here { color:var(--a3q-orange); }
 .opening { border-left:3px solid var(--a3q-orange);
   padding:2px 0 2px clamp(18px,2.6vw,26px); margin:0 0 24px; }
 .opening p { font-size:clamp(19px,1.6vw,22px); line-height:1.56; margin:0; }
-.turn { font-size:clamp(18px,1.5vw,20px) !important; font-weight:700;
-  color:var(--a3q-orange) !important; margin:0 0 30px !important; }
+.turn { font-size:clamp(19px,1.5vw,21px) !important; font-weight:700;
+  color:var(--a3q-orange-light) !important; margin:0 0 30px !important; }
 .closer { font-size:clamp(23px,2.4vw,29px); font-weight:800; letter-spacing:-0.6px;
   margin:4px 0 26px !important; }
 .about-author { font-size:16px !important; color:var(--a3q-text-secondary);
