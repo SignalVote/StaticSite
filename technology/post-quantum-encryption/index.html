@@ -270,7 +270,10 @@ header nav a.here { color:var(--a3q-orange); }
 .t-item p { color:var(--a3q-text-secondary); margin:0; max-width:62ch; font-size:17.5px; }
 
 /* ---- article ---- */
-.art { max-width:none; }
+/* .art used to set max-width:none, which cancelled .wrap's 1240px and left
+   the article hugging the far left of a wide screen while the header stayed
+   centred. The figures are 52rem and fit inside 1240px, so the override was
+   never needed. */
 .art-head { max-width:46rem; }
 .art-head h1 { font-size:clamp(31px,4.6vw,44px); font-weight:800; line-height:1.07;
   letter-spacing:-1.3px; margin:0 0 18px; }
@@ -305,6 +308,9 @@ header nav a.here { color:var(--a3q-orange); }
   border-top:1px solid var(--a3q-rule); padding-top:16px; }
 
 /* ---- figures ---- */
+/* browsers give <figure> a default margin of 1em 40px, which pushed every
+   diagram 40px right of the prose it belongs to */
+.fig-wrap figure { margin:0; }
 .fig-wrap { max-width:52rem; margin:clamp(30px,4vw,42px) 0; }
 .fig { background:var(--a3q-raised); border:1px solid var(--a3q-rule);
   padding:clamp(20px,2.6vw,28px); }
