@@ -274,7 +274,11 @@ header nav a.here { color:var(--a3q-orange); }
    the article hugging the far left of a wide screen while the header stayed
    centred. The figures are 52rem and fit inside 1240px, so the override was
    never needed. */
-.art-head { max-width:46rem; }
+.art-head { max-width:48rem; margin-left:auto; margin-right:auto; }
+/* One centred column. The reading measure was 55 characters, short enough to
+   make the eye work and the surrounding space look worse than it was; 48rem
+   gives about 64. Text and figures share one axis, figures a little wider, so
+   the space either side of the article is even on a wide screen. */
 .art-head h1 { font-size:clamp(31px,4.6vw,44px); font-weight:800; line-height:1.07;
   letter-spacing:-1.3px; margin:0 0 18px; }
 .art-head .dek { font-size:clamp(19px,1.6vw,22px); line-height:1.55;
@@ -284,7 +288,7 @@ header nav a.here { color:var(--a3q-orange); }
   padding-top:18px; border-top:1px solid var(--a3q-rule); margin:0 0 clamp(34px,4.4vw,48px); }
 .art-byline b { color:var(--a3q-white); font-weight:600; }
 
-.prose { max-width:42rem; }
+.prose { max-width:48rem; margin-left:auto; margin-right:auto; }
 .prose p { font-size:clamp(19px,1.4vw,21px); line-height:1.66; margin:0 0 20px; }
 .prose h2 { font-size:clamp(22px,2.3vw,27px); font-weight:700; line-height:1.2;
   letter-spacing:-0.6px; margin:clamp(44px,5.4vw,62px) 0 16px;
@@ -311,7 +315,7 @@ header nav a.here { color:var(--a3q-orange); }
 /* browsers give <figure> a default margin of 1em 40px, which pushed every
    diagram 40px right of the prose it belongs to */
 .fig-wrap figure { margin:0; }
-.fig-wrap { max-width:52rem; margin:clamp(30px,4vw,42px) 0; }
+.fig-wrap { max-width:56rem; margin:clamp(30px,4vw,42px) auto; }
 .fig { background:var(--a3q-raised); border:1px solid var(--a3q-rule);
   padding:clamp(20px,2.6vw,28px); }
 .fig-num { font-family:var(--a3q-font-mono); font-size:12px; font-weight:500;
@@ -405,7 +409,7 @@ header nav a.here { color:var(--a3q-orange); }
 .tl-detail li.ours .l { color:var(--a3q-orange); }
 
 /* vendor questions */
-.qs { display:grid; gap:12px; margin:8px 0 26px; max-width:42rem; }
+.qs { display:grid; gap:12px; margin:8px auto 26px; max-width:48rem; }
 .q { display:grid; grid-template-columns:34px 1fr; gap:14px; background:var(--a3q-raised);
   border:1px solid var(--a3q-rule); padding:16px 18px; }
 .q-n { font-family:var(--a3q-font-mono); font-size:20px; font-weight:600;
@@ -414,7 +418,7 @@ header nav a.here { color:var(--a3q-orange); }
 .q-hear { font-size:15.5px; line-height:1.55; color:var(--a3q-text-secondary); margin:0; }
 
 /* closing box */
-.closebox { max-width:42rem; margin:clamp(40px,5vw,58px) 0 0;
+.closebox { max-width:48rem; margin:clamp(40px,5vw,58px) auto 0;
   background:var(--a3q-raised); border:1px solid var(--a3q-rule);
   border-left:3px solid var(--a3q-orange); padding:clamp(24px,3vw,32px); }
 .closebox .eyebrow { margin-bottom:10px; }
@@ -426,7 +430,7 @@ header nav a.here { color:var(--a3q-orange); }
 
 /* glossary and sources: open by default, never behind a click, so the
    words are in the page for crawlers and for anyone reading on a phone */
-.endmatter { max-width:42rem; margin:clamp(44px,5.4vw,62px) 0 0;
+.endmatter { max-width:48rem; margin:clamp(44px,5.4vw,62px) auto 0;
   padding-top:24px; border-top:1px solid var(--a3q-rule); }
 .endmatter h2 { font-size:19px; font-weight:700; letter-spacing:-0.3px;
   margin:0 0 16px; padding:0; border:0; }
